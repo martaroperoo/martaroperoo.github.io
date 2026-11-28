@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAPSO LAMP · Marta Ropero</title>
+<link rel="icon" type="image/svg+xml" href="assets/oro/img/logo-mr.svg">
+<meta name="description" content="LAPSO LAMP: animación infográfica 3D y cartel con realidad aumentada de una lámpara de escritorio inteligente. Blender y After Effects.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pie.css">
+<style>
+  /* ====== Colores y medidas del diseño de Figma (LAPSO LAMP_PC_01) ====== */
+  :root {
+    --rojo: #BB080B;
+    --negro: #191919;
+    --etiqueta: #C9C5BE;   /* gris cálido de los títulos de sección de esta página */
+    --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --contenido: min(1440px, 100vw - 2 * var(--gutter));
+    --barra: 80px;
+  /* alto útil de pantalla (bajo la barra, con respiro para el título): ninguna foto o vídeo es más alto que esto */
+  --alto-util: max(380px, calc(100svh - var(--barra) - 130px));
+  }
+  @view-transition { navigation: auto; }
+  body { background: #fff; color: var(--negro); font-family: var(--font); padding-top: var(--barra); }
+  body::before { opacity: 0.25; }
+  .wrap { width: var(--contenido); margin: 0 auto; }
+  .etiqueta { font-weight: 700; font-size: 24px; color: var(--etiqueta); margin: 0; }
+
+  /* ====== Barra superior ====== */
+  .bar { position: fixed; inset: 0 0 auto 0; height: var(--barra); z-index: 18; background: #fff; }
+  .bar::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 5px; background: #fff; }   /* franja blanca bajo el hilo: no deja ver el contenido por debajo */
+  .bar .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .marca { display: flex; align-items: center; gap: 24px; text-decoration: none; }
+  .marca img { width: 55px; height: 55px; }
+  .marca span { font-weight: 600; font-size: 24px; color: var(--rojo); }
+  .bar nav { display: flex; gap: 40px; }
+  .bar nav a { text-decoration: none; font-weight: 500; font-size: 16px; color: #000; padding: 12px 0; }
+  .bar nav a:hover { color: var(--rojo); }
+
+  /* ====== 1. Lámpara 3D interactiva + logotipo animado sin fondo ====== */
+  .escena {
+    position: relative; aspect-ratio: 1920 / 1080; max-height: calc(100svh - var(--barra) - 3px); width: 100%; overflow: hidden; margin-top: 3px;
+    /* fondo con los tonos de la foto de ejemplo: gris de estudio con el suelo claro abajo */
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,0) 88%, #b9b9b9 93.5%, #e2e2e2 100%),
+      radial-gradient(120% 95% at 52% 38%, #707070 0%, #5e5e5e 38%, #4a4a4a 75%, #3f3f3f 100%);
+  }
+  .escena canvas.tres { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+  .escena canvas.tres:active { cursor: grabbing; }
+  /* el vídeo del logo tiene fondo negro: en modo "pantalla" el negro desaparece y queda solo el logo */
+  .escena .logo-animado {
+    position: absolute; left: 50%; top: 52.5%; width: calc(1064 / 1920 * 100%); translate: -50% -50%;
+    mix-blend-mode: screen; pointer-events: none;
+  }
+  .escena .ayuda { position: absolute; left: 50%; bottom: 3.5%; translate: -50% 0; margin: 0; font-size: 13px; color: #555; letter-spacing: .02em; pointer-events: none; transition: opacity .6s; }
+  /* Control para plegar y desplegar la lámpara */
+  .plegar {
+    position: absolute; left: 50%; bottom: 9%; translate: -50% 0; display: flex; align-items: center; gap: 14px;
+    font-size: 13px; font-weight: 500; color: #eee; background: rgba(25, 25, 25, .45); backdrop-filter: blur(6px);
+    padding: 10px 18px; border-radius: 999px; user-select: none;
+  }
+  .plegar input { width: min(260px, 40vw); accent-color: #e9e9e9; cursor: pointer; }
+  .escena .cargando { position: absolute; inset: 0; display: grid; place-items: center; color: #ddd; font-size: 14px; pointer-events: none; }
+
+  /* ====== 2. Texto + vídeo + hilo ====== */
+  .intro { position: relative; display: grid; grid-template-columns: minmax(0, 691fr) minmax(0, 510fr); column-gap: calc(239 / 1440 * 100%); margin-top: 210px; align-items: start; }
+  .intro .textos { position: relative; z-index: 2; }
+  .intro h1 { font-size: 56px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 22px; }
+  .intro .meta { font-size: 20px; line-height: 1.25; margin: 0 0 30px; max-width: 27em; }
+  .intro p { font-size: 20px; line-height: 1.3; margin: 0; }
+  .intro strong { font-weight: 600; }
+  .hilo-fondo { position: absolute; z-index: 0; left: calc(50% - 50vw - 363 / 1920 * 100vw); top: 241px; width: calc(1115 / 1920 * 100vw); aspect-ratio: 1197 / 1700; pointer-events: none; }
+  .video { position: relative; z-index: 2; aspect-ratio: 510 / 906; width: min(100%, calc(var(--alto-util) * 510 / 906)); justify-self: center; background: #222; overflow: hidden; }
+  .video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; padding: 0; background: transparent; cursor: pointer; }
+  .play img { width: calc(240 / 510 * 100%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .play:hover img { transform: scale(1.08); }
+  .video.playing .play { display: none; }
+
+  /* ====== 3. Cartel + Proceso ====== */
+  .cartel { position: relative; z-index: 2; margin-top: 188px; }
+  .cartel .rejilla { display: grid; grid-template-columns: minmax(0, 703fr) minmax(0, 704fr); column-gap: calc(33 / 1440 * 100%); margin-top: 18px; align-items: start; }
+  .cartel img { width: auto; max-width: 100%; height: auto; max-height: var(--alto-util); margin: 0 auto; display: block; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .cartel h2 { font-size: 32px; font-weight: 700; margin: 0 0 20px; }
+  .cartel p { font-size: 20px; line-height: 1.3; margin: 0; }
+  .cartel strong { font-weight: 600; }
+
+  /* ====== 4 y 5. Bocetos que se dibujan ====== */
+  .bocetos { margin-top: 225px; }
+  .bocetos svg { display: block; width: 100%; height: auto; margin-top: 18px; overflow: visible; }
+  .bocetos.producto svg { width: calc(1482 / 1440 * 100%); margin-left: calc(-19 / 1440 * 100%); }
+  .bocetos.logo { margin-top: 0; }
+  .bocetos.logo svg { margin-top: 10px; }
+
+  /* ====== 6. Storyboard: aparecen en orden con un fundido ====== */
+  /* cada fila de hojas cabe en la pantalla */
+  .storyboard { margin-top: 200px; width: min(var(--contenido), calc(var(--alto-util) * 1440 / 735)); }
+  .story { position: relative; aspect-ratio: 1440 / 1451; margin-top: 18px; }
+  .story img { position: absolute; display: block; height: auto; opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s ease; }
+  .story.visible img { opacity: 1; transform: none; }
+
+  /* ====== 7. Imágenes del render final: fundido al hacer scroll ====== */
+  /* la rejilla se encoge lo justo para que el render más alto (1100 de 1440) quepa en la pantalla */
+  .renders { margin-top: 220px; width: min(var(--contenido), calc(var(--alto-util) * 1440 / 1100)); }
+  .render-grid { position: relative; aspect-ratio: 1440 / 1958; margin-top: 38px; }
+  .render-grid img { position: absolute; display: block; object-fit: cover; opacity: 0; will-change: opacity, transform; }
+
+  .pie { margin-top: 300px; }
+
+  /* =========== PORTÁTIL =========== */
+  @media (max-width: 1500px) {
+    :root { --barra: 72px; }
+    .marca img { width: 48px; height: 48px; } .marca span { font-size: 22px; }
+    .intro { margin-top: 150px; }
+    .intro h1 { font-size: 52px; }
+  }
+  /* =========== TABLET =========== */
+  @media (max-width: 1099px) {
+    :root { --barra: 64px; }
+    .marca { gap: 16px; } .marca img { width: 44px; height: 44px; } .marca span { font-size: 20px; }
+    .bar nav { gap: 32px; }
+    .escena { aspect-ratio: 4 / 3.4; }
+    .escena .logo-animado { width: 86%; }
+    .intro { grid-template-columns: 1fr; margin-top: 90px; row-gap: 40px; }
+    .intro h1 { font-size: 48px; }
+    .intro .meta, .intro p, .cartel p { font-size: 19px; }
+    .video { width: min(100%, 460px); justify-self: center; }
+    .hilo-fondo { width: 70vw; top: 340px; }
+    .cartel { margin-top: 110px; }
+    .cartel .rejilla { grid-template-columns: 1fr; row-gap: 32px; }
+    .bocetos { margin-top: 120px; } .storyboard, .renders { margin-top: 120px; }
+    .pie { margin-top: 200px; }
+  }
+  /* =========== MÓVIL =========== */
+  @media (max-width: 699px) {
+    :root { --barra: 60px; }
+    .marca span { display: none; } .marca img { width: 40px; height: 40px; }
+    .bar nav { gap: 16px; } .bar nav a { font-size: 14px; }
+    .etiqueta { font-size: 20px; }
+    .escena { aspect-ratio: 4 / 5; }
+    .escena .logo-animado { width: 96%; top: 50%; }
+    .intro h1 { font-size: 40px; }
+    .intro .meta, .intro p, .cartel p { font-size: 17px; line-height: 1.4; }
+    .cartel h2 { font-size: 26px; }
+    .hilo-fondo { width: 110vw; left: -45vw; top: 420px; opacity: .8; }
+    .bocetos { margin-top: 88px; } .storyboard, .renders { margin-top: 88px; }
+    .pie { margin-top: 140px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .story img, .render-grid img { opacity: 1 !important; transform: none !important; transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="assets/oro/img/logo-mr.svg" alt="" width="55" height="55"><span>Marta Ropero</span></a>
+    <nav aria-label="Principal">
+      <a href="index.html#proyectos">Proyectos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<!-- en el móvil, Proyectos · Sobre mí · Contacto van en un menú de hamburguesa -->
+<script src="assets/menu.js"></script>
+
+<main id="contenido">
+  <!-- 1. Lámpara 3D (se gira arrastrando) con el logotipo animado encima -->
+  <section class="escena" id="escena" aria-label="Lámpara LAPSO LAMP en 3D: arrastra para girarla">
+    <p class="cargando" id="cargando">Cargando la lámpara 3D…</p>
+    <video class="logo-animado" src="assets/lapso/video/logo_lapso.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+    <label class="plegar"><span>Abierta</span><input type="range" id="plegar" min="0" max="1" step="0.001" value="0" aria-label="Plegar o desplegar la lámpara"><span>Plegada</span></label>
+    <p class="ayuda" id="ayuda">Arrastra para girar la lámpara · usa la barra para plegarla</p>
+  </section>
+
+  <!-- 2. Texto + vídeo completo -->
+  <section class="wrap intro">
+    <canvas class="hilo-vivo hilo-fondo" data-src="assets/lapso/img/hilo_7570.png" data-amp="5" data-velocidad="0.28" data-modo="curvas" aria-hidden="true"></canvas>
+    <div class="textos">
+      <h1>LAPSO LAMP</h1>
+      <p class="meta">2025 · Animación 3D de producto + motion graphics · Blender y After Effects</p>
+      <p>Una <strong>animación infográfica</strong> y un póster con realidad aumentada para presentar una lámpara de escritorio inteligente. El producto no existía, así que primero tuve que inventarlo: una lámpara articulada y plegable cuyos rayos de luz «hiperfoco» ayudan a mantener la concentración. Después creé su marca, LAPSO LAMP, y solo entonces pasé a animarla.</p>
+    </div>
+    <div class="video" id="video">
+      <video id="video-el" preload="metadata" playsinline poster="assets/lapso/img/video_portada.webp">
+        <source src="assets/lapso/video/lapso_lamp.mp4" type="video/mp4">
+      </video>
+      <button class="play" id="play" aria-label="Reproducir el vídeo de LAPSO LAMP"><img src="assets/lapso/img/play_hilo-blanco.svg" alt="" width="240" height="240"></button>
+    </div>
+  </section>
+
+  <!-- 3. Cartel infográfico + proceso -->
+  <section class="wrap cartel">
+    <h2 class="etiqueta">Cartel infográfico</h2>
+    <div class="rejilla">
+      <img src="assets/lapso/img/cartel_01.webp" alt="Cartel infográfico de LAPSO LAMP: «Tecnología de la concentración»" loading="lazy" width="1191" height="1684">
+      <div>
+        <h2>Proceso</h2>
+        <p>Empecé investigando <strong>productos futuristas</strong> e infografías animadas, que me sirvieron para definir la lámpara y bocetar el logo y el storyboard. A partir de ahí desarrollé la marca: nombre, eslogan, tipografías, paleta de grises e isologo, donde la P se convierte en la lámpara y su haz de luz. Con todo definido modelé y animé la lámpara en Blender, y en After Effects añadí el isologo animado, las líneas indicativas y el cronómetro. Para terminar, maqueté el cartel A2 en InDesign, en español y en inglés.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Bocetos del producto: las lámparas se dibujan una a una, rápido -->
+  <section class="wrap bocetos producto" id="bocetos-producto">
+    <h2 class="etiqueta">Bocetos del producto futurista</h2>
+    <svg viewBox="0 0 1482 424" role="img" aria-label="Bocetos a lápiz de cinco lámparas de escritorio futuristas">
+      <defs>
+        <filter id="trazo-a" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="26"/></filter>
+        <mask id="mascara-producto" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1562" height="504"><g id="trazos-producto" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" filter="url(#trazo-a)"></g></mask>
+      </defs>
+      <image href="assets/lapso/img/boceto_lampara_01.webp" width="1482" height="424" mask="url(#mascara-producto)"/>
+    </svg>
+  </section>
+
+  <!-- 5. Bocetos del logotipo: se van dibujando -->
+  <section class="wrap bocetos logo" id="bocetos-logo">
+    <h2 class="etiqueta">Bocetos del logotipo</h2>
+    <svg viewBox="0 0 1440 543" role="img" aria-label="Bocetos a mano del logotipo LAPSO">
+      <defs>
+        <filter id="trazo-b" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="30"/></filter>
+        <mask id="mascara-logo" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1520" height="623"><g id="trazos-logo" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" filter="url(#trazo-b)"></g></mask>
+      </defs>
+      <image href="assets/lapso/img/bocetos_logotipo_a_mano_01.webp" width="1440" height="543" mask="url(#mascara-logo)"/>
+    </svg>
+  </section>
+
+  <!-- 6. Storyboard: aparecen en orden con un fundido suave -->
+  <section class="wrap storyboard">
+    <h2 class="etiqueta">Storyboard</h2>
+    <div class="story" id="story">
+      <!-- posiciones del diseño (x, y, ancho) en un lienzo de 1440 × 1451 -->
+      <img src="assets/lapso/img/storyboard_01.webp" alt="Storyboard de LAPSO LAMP, hoja 1" loading="lazy" style="left:0%;top:0%;width:calc(485/1440*100%)">
+      <img src="assets/lapso/img/storyboard_02.webp" alt="Storyboard, hoja 2" loading="lazy" style="left:calc(480/1440*100%);top:0%;width:calc(514/1440*100%)">
+      <img src="assets/lapso/img/storyboard_03.webp" alt="Storyboard, hoja 3" loading="lazy" style="left:calc(970/1440*100%);top:0%;width:calc(470/1440*100%)">
+      <img src="assets/lapso/img/storyboard_04.webp" alt="Storyboard, hoja 4" loading="lazy" style="left:calc(-7/1440*100%);top:calc(716/1451*100%);width:calc(466/1440*100%)">
+      <img src="assets/lapso/img/storyboard_05.webp" alt="Storyboard, hoja 5" loading="lazy" style="left:calc(483/1440*100%);top:calc(714/1451*100%);width:calc(478/1440*100%)">
+      <img src="assets/lapso/img/storyboard_06.webp" alt="Storyboard, hoja 6" loading="lazy" style="left:calc(949/1440*100%);top:calc(722/1451*100%);width:calc(499/1440*100%)">
+    </div>
+  </section>
+
+  <!-- 7. Imágenes del render final -->
+  <section class="wrap renders">
+    <h2 class="etiqueta">Imágenes del render final</h2>
+    <div class="render-grid" id="renders">
+      <!-- posiciones del diseño (x, y, ancho, alto) en un lienzo de 1440 × 1958 -->
+      <img src="assets/lapso/img/render_01.webp" alt="Render de la lámpara LAPSO plegada en ángulo" loading="lazy" style="left:0;top:0;width:calc(459/1440*100%);height:calc(814/1958*100%)">
+      <img src="assets/lapso/img/render_02.webp" alt="Render de la lámpara extendida" loading="lazy" style="left:calc(491/1440*100%);top:0;width:calc(458/1440*100%);height:calc(814/1958*100%)">
+      <img src="assets/lapso/img/render_03.webp" alt="Render de la lámpara de frente" loading="lazy" style="left:calc(981/1440*100%);top:0;width:calc(459/1440*100%);height:calc(814/1958*100%)">
+      <img src="assets/lapso/img/render_08.webp" alt="Detalle de la cabeza de la lámpara con la luz encendida" loading="lazy" style="left:0;top:calc(852/1958*100%);width:calc(947/1440*100%);height:calc(534/1958*100%)">
+      <img src="assets/lapso/img/render_06.webp" alt="Render de la lámpara en un estudio blanco" loading="lazy" style="left:calc(981/1440*100%);top:calc(858/1958*100%);width:calc(459/1440*100%);height:calc(1100/1958*100%)">
+      <img src="assets/lapso/img/render_07.webp" alt="Render completo de la lámpara LAPSO" loading="lazy" style="left:0;top:calc(1424/1958*100%);width:calc(947/1440*100%);height:calc(534/1958*100%)">
+    </div>
+  </section>
+</main>
+
+<!-- Pie de página común (aquí en gris muy oscuro): lo rellena assets/pie.js -->
+<footer class="pie pie-oscuro" id="contacto"></footer>
+
+<script src="assets/thread.js"></script>
+<script src="assets/logo-glyphs.js"></script>
+<script src="assets/pie.js"></script>
+<script src="assets/hilo-vivo.js"></script>
+<script src="assets/lapso/3d/lampara.js"></script>
+<script>
+const { Thread, S, clamp, scrollVelocity } = HILO;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Hilo rojo vivo bajo la barra ---------- */
+const thread = new Thread({ count: 900, color: '#BB080B', repel: 50, damp: 0.6 });
+const vel = scrollVelocity();
+let v = 0, barY = 84;
+const medirBarra = () => { barY = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--barra')); };   // el hilo va centrado en el borde inferior de la barra
+medirBarra(); addEventListener('resize', medirBarra);
+const barLine = (c) => S.line({ x1: -30, y1: barY, x2: c.W + 30, y2: barY, amp: 1.5 + Math.min(3, Math.abs(v) * 0.08), seed: 2, speed: 0.3, freq: 0.7 })(c);
+thread.write(1.6, 0.1);
+
+/* ---------- Vídeo completo: miniatura con el play de hilo; luego controles y pantalla completa, sin bucle ---------- */
+const videoBox = document.getElementById('video'), videoEl = document.getElementById('video-el');
+document.getElementById('play').addEventListener('click', () => { videoBox.classList.add('playing'); videoEl.controls = true; videoEl.play(); });
+
+/* ---------- Bocetos que se dibujan (máscara de trazos de lápiz) ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+// garabato en zigzag dentro de una caja; devuelve un <path> listo para animar
+function garabato(x0, y0, w, h, paso, grosor) {
+  let d = '', y = y0 - paso * 0.3, dir = 1;
+  while (y < y0 + h + paso * 0.6) {
+    const a = dir > 0 ? x0 - 20 : x0 + w + 20, b = dir > 0 ? x0 + w + 20 : x0 - 20;
+    d += (d ? ` L${a} ${y}` : `M${a} ${y}`) + ` C${(2 * a + b) / 3} ${y - paso * 0.25} ${(a + 2 * b) / 3} ${y + paso * 0.25} ${b} ${y + paso * 0.12}`;
+    y += paso; dir *= -1;
+  }
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', d); p.setAttribute('stroke-width', grosor); p.setAttribute('pathLength', 1);
+  p.setAttribute('stroke-dasharray', '1 1'); p.setAttribute('stroke-dashoffset', reduced ? 0 : 1);
+  return p;
+}
+function animarTrazos(trazos, durCada, solape) {
+  if (reduced) return;
+  const t0 = performance.now();
+  const paso = (now) => {
+    let sigue = false;
+    trazos.forEach((p, i) => {
+      const t = clamp((now - t0 - i * durCada * (1 - solape)) / durCada);
+      const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // arranca y frena suave
+      p.setAttribute('stroke-dashoffset', (1 - e).toFixed(4));
+      if (t < 1) sigue = true;
+    });
+    if (sigue) requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+}
+const alVer = (el, fn, umbral = 0.3) => new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { fn(el); io.disconnect(); } }, { threshold: umbral }).observe(el);
+
+// Lámparas del producto: cinco zonas, una detrás de otra (rápido)
+const zonas = [[0, 300], [290, 455], [445, 715], [705, 1000], [990, 1482]];
+const gProd = document.getElementById('trazos-producto');
+const trazosProd = zonas.map(([a, b]) => gProd.appendChild(garabato(a, 0, b - a, 424, 70, 110)));
+alVer(document.getElementById('bocetos-producto'), () => animarTrazos(trazosProd, 520, 0.4), 0.35);
+
+// Bocetos del logotipo: se dibuja el bloque entero de izquierda a derecha en dos pasadas
+const gLogo = document.getElementById('trazos-logo');
+const trazosLogo = [gLogo.appendChild(garabato(0, 0, 720, 543, 90, 140)), gLogo.appendChild(garabato(700, 0, 740, 543, 90, 140))];
+alVer(document.getElementById('bocetos-logo'), () => animarTrazos(trazosLogo, 1250, 0.5), 0.35);
+
+/* ---------- Storyboard: fundido en orden ---------- */
+const story = document.getElementById('story');
+[...story.querySelectorAll('img')].forEach((im, i) => { im.style.transitionDelay = (i * 0.28) + 's'; });
+alVer(story, (el) => el.classList.add('visible'), 0.2);
+
+/* ---------- Renders: fundido ligado al scroll ---------- */
+const renders = [...document.querySelectorAll('#renders img')];
+function fundirRenders() {
+  const H = innerHeight;
+  renders.forEach((im) => {
+    const r = im.getBoundingClientRect();
+    const p = reduced ? 1 : clamp((H * 0.98 - r.top) / (H * 0.4));
+    im.style.opacity = p.toFixed(3);
+    im.style.transform = `translateY(${(1 - p) * 40}px)`;
+  });
+}
+
+/* ---------- Bucle ---------- */
+thread.run(() => { v = vel(); thread.target(barLine, null, 0); fundirRenders(); });
+</script>
+
+<!-- Lámpara 3D con three.js: se gira arrastrando con el ratón (o con el dedo en horizontal) -->
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const escena = document.getElementById('escena');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.domElement.className = 'tres';
+escena.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;   // reflejos suaves de estudio en el metal
+
+const camara = new THREE.PerspectiveCamera(28, 16 / 9, 0.01, 100);
+const luz = new THREE.DirectionalLight(0xffffff, 1.6);
+luz.position.set(-2.5, 4, 3); luz.castShadow = true; luz.shadow.mapSize.set(2048, 2048); luz.shadow.radius = 6;
+scene.add(luz, new THREE.HemisphereLight(0xffffff, 0x6b6b6b, 0.7));
+
+// Suelo invisible que solo recibe la sombra de la lámpara
+const suelo = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.28 }));
+suelo.rotation.x = -Math.PI / 2; suelo.receiveShadow = true; scene.add(suelo);
+
+const controles = new OrbitControls(camara, renderer.domElement);
+controles.enableZoom = false; controles.enablePan = false; controles.enableDamping = true; controles.dampingFactor = 0.08;
+controles.minPolarAngle = 0.95; controles.maxPolarAngle = 1.5;
+controles.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; controles.autoRotateSpeed = 0.7;
+renderer.domElement.style.touchAction = 'pan-y';   // en el móvil: arrastrar en horizontal gira, en vertical sigue bajando la página
+controles.addEventListener('start', () => { controles.autoRotate = false; document.getElementById('ayuda').style.opacity = 0; });
+
+let mezclador = null, duracion = 1;
+const luzOffset = new THREE.Vector3(-1.1, 2.4, 1.6);
+// Barra de plegado: movimiento suavizado hacia el valor elegido
+const barra = document.getElementById('plegar');
+let plegadoObjetivo = 0, plegado = 0;
+barra.addEventListener('input', () => { plegadoObjetivo = +barra.value; controles.autoRotate = false; document.getElementById('ayuda').style.opacity = 0; });
+
+const bin = Uint8Array.from(atob(window.LAMPARA_GLB), (c) => c.charCodeAt(0)).buffer;
+new GLTFLoader().parse(bin, '', (gltf) => {
+  const lampara = gltf.scene;
+  lampara.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.receiveShadow = true;
+    const m = o.material;
+    if (m && /Aluminio/i.test(m.name)) { m.color.set(0xa3a3a6); m.metalness = 0.9; m.roughness = 0.32; }  // aluminio plateado como en los renders
+    if (m) m.envMapIntensity = 1.15;
+  });
+  // centrar y apoyar en el suelo
+  const caja = new THREE.Box3().setFromObject(lampara), tam = caja.getSize(new THREE.Vector3()), centro = caja.getCenter(new THREE.Vector3());
+  lampara.position.sub(new THREE.Vector3(centro.x, caja.min.y, centro.z));
+  const alto = tam.y, radio = Math.max(tam.x, tam.z, tam.y);
+  scene.add(lampara);
+  suelo.position.y = 0;
+  luz.shadow.camera.left = luz.shadow.camera.bottom = -radio * 1.5; luz.shadow.camera.right = luz.shadow.camera.top = radio * 1.5;
+  luz.shadow.camera.far = radio * 10; luz.target.position.set(0, 0, 0); scene.add(luz.target);
+  luzOffset.set(-1.1, 2.4, 1.6).multiplyScalar(radio);   // luz arriba a la izquierda y hacia quien mira
+  controles.target.set(0, alto * 0.42, 0);
+
+  // Plegado: la animación del modelo va de abierta (0) a plegada (final); la barra elige el momento
+  if (gltf.animations.length) {
+    mezclador = new THREE.AnimationMixer(lampara);
+    duracion = Math.max(...gltf.animations.map((c) => c.duration));
+    gltf.animations.forEach((c) => { const a = mezclador.clipAction(c); a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; a.play(); });
+    window.lapso3d = { animaciones: gltf.animations.map((c) => c.name), duracion };   // (para comprobar)
+    mezclador.setTime(0);
+  }
+  // encuadre parecido al diseño: la lámpara ocupa unas tres cuartas partes del alto y apoya sobre el suelo claro
+  const dist = (alto * 0.78) / Math.tan(THREE.MathUtils.degToRad(camara.fov / 2));
+  camara.position.set(dist * 0.55, alto * 0.55, dist * 0.84);
+  camara.near = radio / 100; camara.far = radio * 50; camara.updateProjectionMatrix();
+  document.getElementById('cargando').remove();
+}, (err) => { document.getElementById('cargando').textContent = 'No se ha podido cargar la lámpara 3D'; console.error(err); });
+
+function ajustar() {
+  const w = escena.clientWidth, h = escena.clientHeight;
+  renderer.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
+}
+ajustar(); addEventListener('resize', ajustar);
+let visible = true;
+new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(escena);
+renderer.setAnimationLoop(() => {
+  if (!visible) return;
+  controles.update();
+  // la luz gira con la cámara: la sombra cae siempre hacia el mismo lado (detrás a la derecha), gire como gire la lámpara
+  luz.position.copy(luzOffset).applyQuaternion(camara.quaternion).add(controles.target);
+  luz.target.position.set(controles.target.x, 0, controles.target.z);
+  if (mezclador) { plegado += (plegadoObjetivo - plegado) * 0.12; mezclador.setTime(plegado * duracion * 0.999); }
+  renderer.render(scene, camara);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿moral o moda? · Marta Ropero</title>
+<link rel="icon" type="image/svg+xml" href="assets/oro/img/logo-mr.svg">
+<meta name="description" content="Fotografía editorial creativa con tono satírico sobre la moda rápida: dirección creativa, dirección de fotografía y modelo.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pie.css">
+<link rel="stylesheet" href="assets/proyecto.css">
+<style>
+  /* ====== Diseño de Figma: Moral o moda_PC_01 ====== */
+  .portada { background: #0a2a9e; }
+  /* «¿moral» entra desde arriba y después «o moda?» desde abajo, letra a letra (Articulat CF Light convertida a trazados) */
+  .portada .l { opacity: 0; animation: entrar 1.2s cubic-bezier(.16,1,.3,1) forwards; }
+  .portada .moral .l { transform: translateY(-300px); animation-delay: calc(var(--i) * 60ms + 350ms); }
+  .portada .moda .l { transform: translateY(300px); animation-delay: calc(var(--i) * 60ms + 1150ms); }
+  @keyframes entrar { 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+  .intro { margin-top: 105px; }
+
+  /* ====== Composiciones horizontales: aparecen al bajar ====== */
+  /* más pequeñas que el contenido completo y siempre enteras en pantalla */
+  .composiciones { margin-top: 300px; width: min(var(--contenido), 1120px, calc(var(--alto-util) * 16 / 9)); }
+  .composiciones .etiqueta { margin-bottom: 60px; }
+  .composiciones img { width: 100%; height: auto; display: block; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
+  .composiciones img + img { margin-top: 87px; }
+
+  .pie { margin-top: 400px; }
+
+  @media (max-width: 1500px) {
+    .intro { margin-top: 90px; }
+    .composiciones { margin-top: 240px; }
+  }
+  @media (max-width: 1099px) {
+    .intro { margin-top: 64px; }
+    .composiciones { margin-top: 150px; }
+    .composiciones .etiqueta { margin-bottom: 36px; }
+    .composiciones img + img { margin-top: 48px; }
+    .pie { margin-top: 180px; }
+  }
+  @media (max-width: 699px) {
+    .intro { margin-top: 44px; }
+    .composiciones { margin-top: 110px; }
+    .composiciones .etiqueta { margin-bottom: 22px; }
+    .composiciones img + img { margin-top: 28px; }
+    .pie { margin-top: 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portada .moral .l, .portada .moda .l { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="assets/oro/img/logo-mr.svg" alt="" width="55" height="55"><span>Marta Ropero</span></a>
+    <nav aria-label="Principal">
+      <a href="index.html#proyectos">Proyectos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<!-- en el móvil, Proyectos · Sobre mí · Contacto van en un menú de hamburguesa -->
+<script src="assets/menu.js"></script>
+
+<main id="contenido">
+  <!-- 1. Portada con el título animado -->
+  <section class="portada">
+    <img src="assets/moral/img/portada.webp" alt="La modelo con maquillaje amarillo y verde, pulseras y tul azul, sobre fondo azul" width="1920" height="1080" fetchpriority="high">
+    <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="¿moral o moda?">
+      <g fill="#A7FF04">
+        <g class="moral"><g transform="translate(310.7 319.0)"><path class="l" style="--i:0" d="M33.8 -34.16V-39.73H26.45V-34.16C26.45 -16.96 5.34 -19.21 5.34 0C5.34 14.35 15.89 22.18 30.24 22.18C45.07 22.18 55.39 12.93 55.27 -3.68H48.27C48.27 9.73 40.44 16.01 30.24 16.01C19.81 16.01 12.33 10.67 12.33 0C12.33 -15.89 33.8 -14.23 33.8 -34.16ZM29.65 -62.86C26.68 -62.86 24.19 -60.37 24.19 -57.4C24.19 -54.32 26.68 -51.95 29.65 -51.95C32.73 -51.95 35.22 -54.32 35.22 -57.4C35.22 -60.37 32.73 -62.86 29.65 -62.86Z"/></g><g transform="translate(310.7 319.0)"><path class="l" style="--i:1" d="M149.08 -36.53V0H156.08V-37.71C156.08 -56.57 146.59 -62.86 134.97 -62.86C120.85 -62.86 115.63 -53.73 113.86 -49.22C110.77 -59.18 103.18 -62.86 94.52 -62.86C80.65 -62.86 75.55 -53.49 74.6 -49.81V-61.67H67.6V0H74.6V-36.53C74.6 -48.98 81.12 -56.81 92.39 -56.81C103.66 -56.81 108.4 -48.98 108.4 -36.53V0H115.4V-36.53C115.4 -48.98 121.8 -56.81 132.95 -56.81C144.34 -56.81 149.08 -48.98 149.08 -36.53Z"/></g><g transform="translate(310.7 319.0)"><path class="l" style="--i:2" d="M196.52 1.19C211.7 1.19 225.7 -9.01 225.7 -30.84C225.7 -52.66 211.7 -62.86 196.52 -62.86C181.22 -62.86 167.23 -52.66 167.23 -30.84C167.23 -9.01 181.22 1.19 196.52 1.19ZM196.52 -4.74C185.02 -4.74 174.1 -12.81 174.1 -30.84C174.1 -48.86 185.02 -56.93 196.52 -56.93C208.02 -56.93 218.94 -48.86 218.94 -30.84C218.94 -12.81 208.02 -4.74 196.52 -4.74Z"/></g><g transform="translate(310.7 319.0)"><path class="l" style="--i:3" d="M236.84 0H243.84V-34.16C243.84 -46.73 250.84 -56.22 264.24 -56.22C265.78 -56.22 267.21 -56.1 268.63 -55.86V-61.79C267.32 -62.27 265.55 -62.38 264.12 -62.38C251.43 -62.38 245.62 -53.84 244.08 -48.27H243.84V-61.67H236.84Z"/></g><g transform="translate(310.7 319.0)"><path class="l" style="--i:4" d="M295.55 1.19C310.61 1.19 318.32 -7.59 320.1 -11.27H320.46V0H327.22V-42.1C327.22 -56.81 319.39 -62.86 303.38 -62.86C288.08 -62.86 279.18 -57.52 279.18 -45.19V-43.29H285.94V-44.71C285.94 -53.13 291.52 -57.28 303.14 -57.28C314.65 -57.28 320.22 -53.25 320.22 -42.22V-38.78C320.22 -36.88 318.09 -35.22 311.09 -34.51L294.84 -32.62C281.91 -31.07 275.51 -25.26 275.51 -15.3C275.51 -4.27 283.57 1.19 295.55 1.19ZM296.97 -4.63C289.03 -4.63 282.51 -7.35 282.51 -15.77C282.51 -21.7 285.83 -25.85 296.5 -27.16L310.61 -28.7C317.37 -29.53 319.86 -30.84 320.22 -32.26V-21.23C320.22 -15.42 312.75 -4.63 296.97 -4.63Z"/></g><g transform="translate(310.7 319.0)"><path class="l" style="--i:5" d="M341.21 0H348.21V-83.02H341.21Z"/></g></g>
+        <g class="moda"><g transform="translate(1226.8 929.0)"><path class="l" style="--i:0" d="M33.33 1.19C48.51 1.19 62.5 -9.01 62.5 -30.84C62.5 -52.66 48.51 -62.86 33.33 -62.86C18.03 -62.86 4.03 -52.66 4.03 -30.84C4.03 -9.01 18.03 1.19 33.33 1.19ZM33.33 -4.74C21.82 -4.74 10.91 -12.81 10.91 -30.84C10.91 -48.86 21.82 -56.93 33.33 -56.93C44.83 -56.93 55.74 -48.86 55.74 -30.84C55.74 -12.81 44.83 -4.74 33.33 -4.74Z"/></g><g transform="translate(1226.8 929.0)"><path class="l" style="--i:1" d="M182.41 -36.53V0H189.4V-37.71C189.4 -56.57 179.92 -62.86 168.29 -62.86C154.18 -62.86 148.96 -53.73 147.18 -49.22C144.1 -59.18 136.51 -62.86 127.85 -62.86C113.97 -62.86 108.87 -53.49 107.93 -49.81V-61.67H100.93V0H107.93V-36.53C107.93 -48.98 114.45 -56.81 125.72 -56.81C136.98 -56.81 141.73 -48.98 141.73 -36.53V0H148.72V-36.53C148.72 -48.98 155.13 -56.81 166.28 -56.81C177.66 -56.81 182.41 -48.98 182.41 -36.53Z"/></g><g transform="translate(1226.8 929.0)"><path class="l" style="--i:2" d="M229.85 1.19C245.03 1.19 259.02 -9.01 259.02 -30.84C259.02 -52.66 245.03 -62.86 229.85 -62.86C214.55 -62.86 200.55 -52.66 200.55 -30.84C200.55 -9.01 214.55 1.19 229.85 1.19ZM229.85 -4.74C218.34 -4.74 207.43 -12.81 207.43 -30.84C207.43 -48.86 218.34 -56.93 229.85 -56.93C241.35 -56.93 252.26 -48.86 252.26 -30.84C252.26 -12.81 241.35 -4.74 229.85 -4.74Z"/></g><g transform="translate(1226.8 929.0)"><path class="l" style="--i:3" d="M295.2 1.19C304.33 1.19 313.34 -2.73 318.2 -10.91V0H325.2V-83.02H318.2V-50.76C313.34 -58.94 304.33 -62.86 295.2 -62.86C280.49 -62.86 267.21 -52.9 267.21 -30.84C267.21 -8.78 280.49 1.19 295.2 1.19ZM296.14 -4.74C284.64 -4.74 273.85 -13.05 273.85 -30.84C273.85 -48.63 284.64 -56.93 296.14 -56.93C307.41 -56.93 318.56 -48.63 318.56 -30.84C318.56 -13.05 307.41 -4.74 296.14 -4.74Z"/></g><g transform="translate(1226.8 929.0)"><path class="l" style="--i:4" d="M356.27 1.19C371.34 1.19 379.05 -7.59 380.82 -11.27H381.18V0H387.94V-42.1C387.94 -56.81 380.11 -62.86 364.1 -62.86C348.8 -62.86 339.91 -57.52 339.91 -45.19V-43.29H346.67V-44.71C346.67 -53.13 352.24 -57.28 363.86 -57.28C375.37 -57.28 380.94 -53.25 380.94 -42.22V-38.78C380.94 -36.88 378.81 -35.22 371.81 -34.51L355.56 -32.62C342.64 -31.07 336.23 -25.26 336.23 -15.3C336.23 -4.27 344.3 1.19 356.27 1.19ZM357.7 -4.63C349.75 -4.63 343.23 -7.35 343.23 -15.77C343.23 -21.7 346.55 -25.85 357.22 -27.16L371.34 -28.7C378.1 -29.53 380.59 -30.84 380.94 -32.26V-21.23C380.94 -15.42 373.47 -4.63 357.7 -4.63Z"/></g><g transform="translate(1226.8 929.0)"><path class="l" style="--i:5" d="M421.74 -27.52V-21.94H429.09V-27.52C429.09 -44.71 450.21 -42.46 450.21 -61.67C450.21 -76.02 439.65 -83.85 425.3 -83.85C410.47 -83.85 400.16 -74.6 400.27 -58H407.27C407.27 -71.4 415.1 -77.68 425.3 -77.68C435.74 -77.68 443.21 -72.35 443.21 -61.67C443.21 -45.78 421.74 -47.44 421.74 -27.52ZM425.89 1.19C428.86 1.19 431.35 -1.3 431.35 -4.27C431.35 -7.35 428.86 -9.73 425.89 -9.73C422.81 -9.73 420.32 -7.35 420.32 -4.27C420.32 -1.3 422.81 1.19 425.89 1.19Z"/></g></g>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 2. Título y texto -->
+  <section class="wrap intro">
+    <h1>¿moral o moda?</h1>
+    <p class="meta">2026 · Fotografía editorial creativa · Dirección creativa, dirección de fotografía y modelo</p>
+    <div class="dos-col">
+      <p>Ideé este proyecto de fotografía y lo dirigí como <strong>directora creativa y de fotografía</strong>, y además de ello fui la modelo. Para él conté con Paola Gutiérrez como operadora de cámara y con Diana Maurate en maquillaje y peinado. Es una serie de <strong>moda editorial</strong> con tono satírico que critica cómo se usa la moda para presumir de estatus y, a la vez, el dilema de comprar ropa barata. Toda la ropa es de SHEIN, y la serie refleja cómo estamos <strong>«en la cuerda floja entre moral y moda»</strong>.</p>
+      <p>Todo parte del color. Me inspiré en el arte naif, así que usé tonos muy <strong>vivos y saturados</strong>, sin pasteles, con <strong>contrastes entre rojos y azules</strong> y <strong>entre complementarios como el rojo y el verde</strong>. A partir de ahí fui encajando el resto: el vestuario en rojo y verde, el maquillaje y un peinado de los años 80 en los mismos tonos para que todo fuera coherente, y una iluminación bastante plana para que el contraste lo pusiera el color y no la luz.</p>
+    </div>
+  </section>
+
+  <!-- 3. Post de Instagram: carrusel dentro del recuadro de hilo rojo -->
+  <section class="post-zona">
+    <h2 class="etiqueta">Post de instagram</h2>
+    <div class="post-marco">
+      <div class="carrusel-ig" aria-roledescription="carrusel" aria-label="Post de Instagram de ¿moral o moda?">
+        <div class="ig-pista">
+          <img src="assets/moral/img/carrusel/01.webp" alt="Foto 1 del post: retrato con tul azul" draggable="false">
+          <img data-src="assets/moral/img/carrusel/02.webp" alt="Foto 2 del post" draggable="false">
+          <img data-src="assets/moral/img/carrusel/03.webp" alt="Foto 3 del post" draggable="false">
+          <img data-src="assets/moral/img/carrusel/04.webp" alt="Foto 4 del post" draggable="false">
+          <img data-src="assets/moral/img/carrusel/05.webp" alt="Foto 5 del post" draggable="false">
+          <img data-src="assets/moral/img/carrusel/06.webp" alt="Foto 6 del post" draggable="false">
+          <img data-src="assets/moral/img/carrusel/07.webp" alt="Foto 7 del post" draggable="false">
+          <img data-src="assets/moral/img/carrusel/08.webp" alt="Foto 8 del post" draggable="false">
+        </div>
+      </div>
+      <img class="marco" src="assets/moral/img/marco.svg" alt="" width="950" height="1197">
+    </div>
+  </section>
+
+  <!-- 4. Composiciones horizontales -->
+  <section class="wrap composiciones">
+    <h2 class="etiqueta">Composiciones horizontales</h2>
+    <img class="aparece" src="assets/moral/img/composicion_2.webp" alt="Composición: piernas con medias verdes y zapatos rojos sobre fondo azul" loading="lazy" width="1920" height="1080">
+    <img class="aparece" src="assets/moral/img/composicion_4.webp" alt="Composición: la modelo entre etiquetas de ropa sobre tul azul" loading="lazy" width="1920" height="1080">
+    <img class="aparece" src="assets/moral/img/composicion_5.webp" alt="Composición: tríptico de la modelo con maillot rojo" loading="lazy" width="1920" height="1080">
+    <img class="aparece" src="assets/moral/img/composicion_7.webp" alt="Composición final con los créditos del equipo" loading="lazy" width="1920" height="1080">
+  </section>
+</main>
+
+<!-- Pie de página común (logo escrito con hilo + email e Instagram): lo rellena assets/pie.js -->
+<footer class="pie" id="contacto"></footer>
+
+<script src="assets/thread.js"></script>
+<script src="assets/logo-glyphs.js"></script>
+<script src="assets/pie.js"></script>
+<script src="assets/proyecto.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Texto: Git normaliza los saltos de línea
+* text=auto
+
+# Binarios: Git no los toca nunca
+*.webp binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.mp4  binary
+*.mov  binary
+*.webm binary
+*.mp3  binary
+*.ttf  binary
+*.otf  binary
+*.woff binary
+*.woff2 binary
+*.pdf  binary
+*.glb  binary
+*.gltf binary

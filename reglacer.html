@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reglacer · Marta Ropero</title>
+<link rel="icon" type="image/svg+xml" href="assets/oro/img/logo-mr.svg">
+<meta name="description" content="Fotolibro de fotografía artística sobre el ciclo menstrual entendido como un renacer.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pie.css">
+<link rel="stylesheet" href="assets/proyecto.css">
+<style>
+  /* ====== Diseño de Figma: Reglacer_PC_01 ====== */
+  .portada { background: #3a0b0d; }
+  /* mismo encuadre que en Figma (44 %), escrito de forma que el título siga pegado a la cara
+     aunque la portada se acorte para caber en pantallas más bajas */
+  .portada > img { object-position: 50% calc(50% + 100vw * 108 / 1920); }
+
+  .intro { margin-top: 160px; }
+  .intro .dos-col { margin-top: 6px; }
+
+  /* ====== Fotolibro: maqueta interactiva de tapa dura ====== */
+  .fotolibro { margin-top: 120px; }
+  .libro-zona { position: relative; padding: 10px 0 0; }
+  /* el tamaño de página se calcula en el script para que el libro, sus flechas y la ayuda quepan en la pantalla */
+  .libro { position: relative; margin: 0 auto;
+    filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .2)) drop-shadow(0 3px 4px rgba(0, 0, 0, .14)); }
+  /* tapas de cartón que asoman alrededor de las páginas cuando el libro está abierto */
+  .libro .tapas { position: absolute; z-index: 0; pointer-events: none; border-radius: 4px; background-color: #3a0d10; opacity: 0; transition: opacity .35s ease;
+    background-image: var(--textura-carton), linear-gradient(to right, rgba(0,0,0,.25), transparent 6%, transparent 47%, rgba(0,0,0,.45) 50%, transparent 53%, transparent 94%, rgba(0,0,0,.25));
+    background-size: 220px 220px, 100% 100%; background-blend-mode: overlay, normal;
+    box-shadow: 0 1px 0 #5a1a1d inset, 0 -2px 0 rgba(0,0,0,.35) inset, 0 3px 0 #2a0809, 0 5px 0 #200607; }
+  .libro .tapas.abiertas { opacity: 1; }
+  /* canto de las hojas: se ve el grosor del bloque de páginas en los bordes exteriores */
+  .libro .pagina.--soft.--left { box-shadow: -1px 0 0 #d9d1c4, -2px 0 0 #efe9df, -3px 0 0 #cfc6b8; }
+  .libro .pagina.--soft.--right { box-shadow: 1px 0 0 #d9d1c4, 2px 0 0 #efe9df, 3px 0 0 #cfc6b8; }
+  .libro .pagina { background: #fbfaf7; overflow: hidden; }
+  .libro .pagina img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none;
+    filter: saturate(.97) contrast(.98); }                       /* papel fotográfico mate: sin brillos duros */
+  /* sombra del lomo y grano suave del papel mate */
+  .libro .pagina::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px) 0 0 / 3px 3px; mix-blend-mode: multiply; }
+  .libro .pagina.--left::before, .libro .pagina.--right::before { content: ''; position: absolute; top: 0; bottom: 0; width: 9%; z-index: 1; pointer-events: none; }
+  .libro .pagina.--left::before { right: 0; background: linear-gradient(to left, rgba(0,0,0,.20), rgba(0,0,0,.05) 35%, transparent); }
+  .libro .pagina.--right::before { left: 0; background: linear-gradient(to right, rgba(0,0,0,.22), rgba(0,0,0,.06) 35%, transparent); }
+  /* tapas duras: cartón grueso forrado de papel rugoso.
+     El grosor se simula con varias capas de canto a un lado y abajo; la textura es ruido de papel (SVG) */
+  .libro { --textura-carton: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    --textura-fibras: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  .libro .pagina.--hard { background: #2a0a0b; overflow: visible; }
+  .libro .pagina.--hard img { filter: contrast(1.04) saturate(1.02); border-radius: inherit; }
+  .libro .pagina.--hard.--right { border-radius: 2px 6px 6px 2px;
+    box-shadow: 1px 0 0 #7a2a2d, 2px 1px 0 #5b1b1e, 3px 2px 0 #491417, 4px 3px 0 #3a0f12, 5px 4px 0 #2d0a0d, 6px 5px 0 #24080a, 10px 12px 22px rgba(0,0,0,.35); }
+  .libro .pagina.--hard.--left { border-radius: 6px 2px 2px 6px;
+    box-shadow: -1px 0 0 #7a2a2d, -2px 1px 0 #5b1b1e, -3px 2px 0 #491417, -4px 3px 0 #3a0f12, -5px 4px 0 #2d0a0d, -6px 5px 0 #24080a, -10px 12px 22px rgba(0,0,0,.35); }
+  /* papel rugoso: grano fino + fibras irregulares, con una luz suave que da relieve */
+  .libro .pagina.--hard::after { border-radius: inherit;
+    background: var(--textura-carton) 0 0 / 220px 220px, var(--textura-fibras) 0 0 / 600px 600px,
+      linear-gradient(120deg, rgba(255,255,255,.14), transparent 35%, transparent 70%, rgba(0,0,0,.18));
+    mix-blend-mode: soft-light; opacity: .55; }
+  /* hendidura de la bisagra junto al lomo, como en las tapas duras de verdad */
+  .libro .pagina.--hard::before { width: 7%; }
+  .libro .pagina.--hard.--right::before { background: linear-gradient(to right, rgba(0,0,0,.45), rgba(0,0,0,.12) 22%, rgba(255,255,255,.10) 42%, rgba(0,0,0,.28) 56%, rgba(255,255,255,.06) 70%, transparent); }
+  .libro .pagina.--hard.--left::before { background: linear-gradient(to left, rgba(0,0,0,.45), rgba(0,0,0,.12) 22%, rgba(255,255,255,.10) 42%, rgba(0,0,0,.28) 56%, rgba(255,255,255,.06) 70%, transparent); }
+  .libro-controles { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 30px; font-size: 16px; }
+  .libro-controles .contador { min-width: 15ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .libro-ayuda { text-align: center; color: #6d6660; font-size: 14px; margin: 8px 0 0; }
+
+  /* ====== Bocetos: se van dibujando ====== */
+  .bocetos { margin-top: 220px; }
+  .bocetos-fila { display: grid; grid-template-columns: 441fr 455fr 478fr; column-gap: calc(33 / 1440 * 100%); align-items: start; }
+  .bocetos-fila svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .bocetos-fila svg:nth-child(2) { margin-top: calc(19 / 1440 * var(--contenido)); }
+
+  /* ====== Vídeo del maquillaje ====== */
+  .maquillaje { margin-top: 240px; }
+  .maquillaje .velo { background: rgba(0, 0, 0, .45); }
+  .maquillaje .rotulo svg path { fill: #d9d4d2; }
+  .rotulo { position: absolute; left: 0; bottom: calc(81 / 810 * 100%); width: calc(652 / 1440 * 100%); height: calc(163 / 810 * 100%);
+    background: rgba(48, 44, 44, .55); backdrop-filter: blur(2px); padding: 0 0 0 calc(81 / 1440 * 100%); display: flex; flex-direction: column; justify-content: center; gap: 6%; color: #fff; pointer-events: none; }
+  .rotulo svg { width: 52%; height: auto; display: block; }
+  .rotulo span { font-size: clamp(11px, 1.25vw, 22px); font-weight: 400; opacity: .92; }
+
+  /* ====== Fotografías del proceso ====== */
+  /* fotos tal cual se exportaron de Figma (mismo recorte); el bloque se encoge lo justo para que
+     la columna más alta (5020 + 5073 ≈ 1018 de alto por 1440 de ancho) quepa en la pantalla */
+  .fotos-proceso { margin-top: 260px; width: min(var(--contenido), calc(var(--alto-util) * 1440 / 1018)); }
+  .fp-rejilla { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(32 / 1440 * 100%); align-items: start; }
+  .fp-rejilla img { width: 100%; height: auto; display: block; }
+  .fp-col { display: flex; flex-direction: column; gap: 32px; }
+  .fp-5021 { width: 100%; height: auto; display: block; margin-top: 32px; }
+
+  @media (max-width: 1500px) {
+    .intro { margin-top: 120px; }
+    .bocetos, .maquillaje, .fotos-proceso { margin-top: 190px; }
+  }
+  @media (max-width: 1099px) {
+    .intro { margin-top: 64px; }
+    .fotolibro { margin-top: 90px; }
+    .bocetos, .maquillaje, .fotos-proceso { margin-top: 130px; }
+    .fp-col { gap: 18px; }
+    .fp-5021 { margin-top: 18px; }
+  }
+  @media (max-width: 699px) {
+    .intro { margin-top: 44px; }
+    .fotolibro { margin-top: 70px; }
+    .bocetos-fila { grid-template-columns: 1fr; row-gap: 24px; }
+    .bocetos-fila svg { width: 82%; margin: 0 auto; }
+    .bocetos-fila svg:nth-child(2) { margin-top: 0; }
+    .bocetos, .maquillaje, .fotos-proceso { margin-top: 96px; }
+    .libro-controles { gap: 16px; }
+    .rotulo { width: 70%; height: 30%; bottom: 8%; }
+    .fp-rejilla { grid-template-columns: 1fr; }
+    .fp-col { gap: 14px; margin-top: 14px; }
+    .fp-5021 { margin-top: 14px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="assets/oro/img/logo-mr.svg" alt="" width="55" height="55"><span>Marta Ropero</span></a>
+    <nav aria-label="Principal">
+      <a href="index.html#proyectos">Proyectos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<!-- en el móvil, Proyectos · Sobre mí · Contacto van en un menú de hamburguesa -->
+<script src="assets/menu.js"></script>
+
+<main id="contenido">
+  <!-- 1. Portada: las letras de «reglacer» se forman despacio hacia abajo, como sangre que cae por una pared -->
+  <section class="portada">
+    <img src="assets/reglacer/img/portada.webp" alt="Retrato de la modelo con sangre falsa cayendo desde un tampón en la frente" width="1280" height="1920" fetchpriority="high">
+    <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="reglacer">
+      <defs>
+        <mask id="gotear" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="liquido" fill="#fff" d="M0 0Z"/></mask>
+      </defs>
+      <g fill="#fff" id="titulo-reglacer" mask="url(#gotear)"><g transform="translate(235.4 680)"><path d="M8.64 0H17.27V-42.15C17.27 -57.67 25.91 -69.38 42.45 -69.38C44.35 -69.38 46.11 -69.23 47.86 -68.94V-76.26C46.25 -76.84 44.06 -76.99 42.3 -76.99C26.64 -76.99 19.47 -66.45 17.56 -59.57H17.27V-76.11H8.64Z"/></g><g transform="translate(235.4 680)"><path d="M91.92 1.46C105.24 1.46 118.12 -3.66 123.39 -20.35H115.34C111.24 -8.49 101.29 -5.56 92.07 -5.56C74.94 -5.56 65.43 -15.52 64.84 -35.28H123.97C124.27 -36.59 124.41 -38.06 124.41 -40.54C124.41 -64.84 110.8 -77.58 91.19 -77.58C71.87 -77.58 56.35 -65.28 56.35 -37.76C56.35 -11.56 70.55 1.46 91.92 1.46ZM64.84 -42.15C65.72 -61.33 76.7 -70.55 91.04 -70.55C106.12 -70.55 115.92 -60.89 116.07 -42.15Z"/></g><g transform="translate(235.4 680)"><path d="M169.5 30.59C186.33 30.59 205.36 23.71 205.36 -0.73V-76.11H196.72V-62.94H196.43C190.72 -72.89 179.45 -77.58 168.32 -77.58C150.61 -77.58 134.37 -65.87 134.37 -39.52C134.37 -13.32 150.61 -1.46 168.32 -1.46C179.45 -1.46 190.72 -6.15 196.43 -16.1H196.72V-0.73C196.72 16.83 184.72 23.57 169.64 23.57C155.3 23.57 145.05 17.42 144.61 7.61H137.15C137.29 23.86 153.1 30.59 169.5 30.59ZM169.64 -8.93C155.59 -8.93 142.71 -18.59 142.71 -39.52C142.71 -60.45 155.59 -70.26 169.64 -70.26C183.69 -70.26 197.16 -60.45 197.16 -39.52C197.16 -18.59 183.69 -8.93 169.64 -8.93Z"/></g><g transform="translate(235.4 680)"><path d="M222.63 0H231.26V-102.46H222.63Z"/></g><g transform="translate(235.4 680)"><path d="M269.76 1.46C288.35 1.46 297.86 -9.37 300.06 -13.91H300.5V0H308.84V-51.96C308.84 -70.11 299.18 -77.58 279.42 -77.58C260.54 -77.58 249.56 -70.99 249.56 -55.77V-53.42H257.9V-55.18C257.9 -65.57 264.78 -70.7 279.13 -70.7C293.32 -70.7 300.2 -65.72 300.2 -52.11V-47.86C300.2 -45.52 297.57 -43.47 288.93 -42.59L268.88 -40.25C252.93 -38.35 245.02 -31.18 245.02 -18.88C245.02 -5.27 254.98 1.46 269.76 1.46ZM271.52 -5.71C261.71 -5.71 253.66 -9.07 253.66 -19.47C253.66 -26.79 257.76 -31.91 270.93 -33.52L288.35 -35.42C296.69 -36.45 299.76 -38.06 300.2 -39.81V-26.2C300.2 -19.03 290.98 -5.71 271.52 -5.71Z"/></g><g transform="translate(235.4 680)"><path d="M358.75 1.46C372.51 1.46 387.59 -4.83 390.37 -25.18H382.46C379.97 -10.83 369.14 -6 358.6 -6C342.94 -6 330.79 -16.39 330.79 -37.91C330.79 -59.43 342.94 -70.11 358.6 -70.11C369.14 -70.11 379.97 -65.13 382.46 -51.38H390.37C387.59 -71.28 372.36 -77.58 358.75 -77.58C338.99 -77.58 322.45 -64.4 322.45 -37.91C322.45 -11.42 338.99 1.46 358.75 1.46Z"/></g><g transform="translate(235.4 680)"><path d="M435.3 1.46C448.62 1.46 461.5 -3.66 466.77 -20.35H458.72C454.62 -8.49 444.67 -5.56 435.45 -5.56C418.32 -5.56 408.81 -15.52 408.22 -35.28H467.36C467.65 -36.59 467.8 -38.06 467.8 -40.54C467.8 -64.84 454.18 -77.58 434.57 -77.58C415.25 -77.58 399.73 -65.28 399.73 -37.76C399.73 -11.56 413.93 1.46 435.3 1.46ZM408.22 -42.15C409.1 -61.33 420.08 -70.55 434.42 -70.55C449.5 -70.55 459.31 -60.89 459.45 -42.15Z"/></g><g transform="translate(235.4 680)"><path d="M481.41 0H490.04V-42.15C490.04 -57.67 498.68 -69.38 515.22 -69.38C517.12 -69.38 518.88 -69.23 520.64 -68.94V-76.26C519.03 -76.84 516.83 -76.99 515.07 -76.99C499.41 -76.99 492.24 -66.45 490.34 -59.57H490.04V-76.11H481.41Z"/></g></g>
+    </svg>
+  </section>
+
+  <!-- 2. Título y texto -->
+  <section class="wrap intro">
+    <h1>Reglacer</h1>
+    <p class="meta">2025 · Fotografía artística · Fotolibro</p>
+    <div class="dos-col">
+      <div>
+        <p>Un <strong>fotolibro sobre el ciclo menstrual</strong> entendido como un renacer, de ahí el nombre. Quise hablar de cómo se siente más que de cómo se ve, y que dejara de ser un secreto. Casi todas las fotografías y los retratos los hice <strong>de forma autónoma</strong>: solo estábamos yo, la cámara y los focos. El maquillaje también lo hice yo.</p>
+        <p>Hubo una fase de <strong>investigación de referentes fotográficos y conceptuales</strong> que me ayudó a definir el mensaje y a bocetar las cuatro fases del ciclo, cada una con sus localizaciones y su calendario.</p>
+      </div>
+      <p>Con eso hice <strong>cuatro sesiones de fotos</strong>, revelé las imágenes en <strong>Lightroom</strong> con una estética común (contraste, rojos intensos y grano) y las seleccioné imprimiéndolas para ver cómo combinaban. Por último, <strong>maqueté el fotolibro en InDesign</strong>.</p>
+    </div>
+  </section>
+
+  <!-- 3. Fotolibro completo: maqueta interactiva -->
+  <section class="wrap fotolibro">
+    <h2 class="etiqueta">Fotolibro completo</h2>
+    <div class="libro-zona">
+      <div class="libro" id="libro"></div>
+      <div class="libro-controles" id="libro-controles">
+        <span class="contador" id="libro-contador" aria-live="polite">Portada</span>
+      </div>
+      <p class="libro-ayuda">Arrastra la esquina de una página o usa las flechas para hojear el fotolibro.</p>
+    </div>
+  </section>
+
+  <!-- 4. Bocetos: se van dibujando -->
+  <section class="wrap bocetos" id="bocetos">
+    <h2 class="etiqueta">Bocetos</h2>
+    <div class="bocetos-fila" id="bocetos-fila" role="img" aria-label="Bocetos a lápiz y rojo de las cuatro fases del ciclo menstrual">
+      <svg viewBox="0 0 1165 1920" data-src="assets/reglacer/img/boceto_01.webp"></svg>
+      <svg viewBox="0 0 1233 1920" data-src="assets/reglacer/img/boceto_02.webp"></svg>
+      <svg viewBox="0 0 1284 1920" data-src="assets/reglacer/img/boceto_03.webp"></svg>
+    </div>
+  </section>
+
+  <!-- 5. Vídeo de la creación del maquillaje -->
+  <section class="wrap maquillaje">
+    <h2 class="etiqueta">Vídeo de la creación del maquillaje</h2>
+    <div class="video">
+      <video preload="none" playsinline poster="assets/reglacer/img/portada_video.webp">
+        <source src="assets/reglacer/video/maquillaje_reglacer.mp4" type="video/mp4">
+      </video>
+      <div class="velo"></div>
+      <div class="rotulo">
+        <svg viewBox="236 740 528 168" aria-hidden="true"><g fill="#fff"><g transform="translate(235.4 858.5)"><path d="M8.64 0H17.27V-42.15C17.27 -57.67 25.91 -69.38 42.45 -69.38C44.35 -69.38 46.11 -69.23 47.86 -68.94V-76.26C46.25 -76.84 44.06 -76.99 42.3 -76.99C26.64 -76.99 19.47 -66.45 17.56 -59.57H17.27V-76.11H8.64Z"/></g><g transform="translate(235.4 858.5)"><path d="M91.92 1.46C105.24 1.46 118.12 -3.66 123.39 -20.35H115.34C111.24 -8.49 101.29 -5.56 92.07 -5.56C74.94 -5.56 65.43 -15.52 64.84 -35.28H123.97C124.27 -36.59 124.41 -38.06 124.41 -40.54C124.41 -64.84 110.8 -77.58 91.19 -77.58C71.87 -77.58 56.35 -65.28 56.35 -37.76C56.35 -11.56 70.55 1.46 91.92 1.46ZM64.84 -42.15C65.72 -61.33 76.7 -70.55 91.04 -70.55C106.12 -70.55 115.92 -60.89 116.07 -42.15Z"/></g><g transform="translate(235.4 858.5)"><path d="M169.5 30.59C186.33 30.59 205.36 23.71 205.36 -0.73V-76.11H196.72V-62.94H196.43C190.72 -72.89 179.45 -77.58 168.32 -77.58C150.61 -77.58 134.37 -65.87 134.37 -39.52C134.37 -13.32 150.61 -1.46 168.32 -1.46C179.45 -1.46 190.72 -6.15 196.43 -16.1H196.72V-0.73C196.72 16.83 184.72 23.57 169.64 23.57C155.3 23.57 145.05 17.42 144.61 7.61H137.15C137.29 23.86 153.1 30.59 169.5 30.59ZM169.64 -8.93C155.59 -8.93 142.71 -18.59 142.71 -39.52C142.71 -60.45 155.59 -70.26 169.64 -70.26C183.69 -70.26 197.16 -60.45 197.16 -39.52C197.16 -18.59 183.69 -8.93 169.64 -8.93Z"/></g><g transform="translate(235.4 858.5)"><path d="M222.63 0H231.26V-102.46H222.63Z"/></g><g transform="translate(235.4 858.5)"><path d="M269.76 1.46C288.35 1.46 297.86 -9.37 300.06 -13.91H300.5V0H308.84V-51.96C308.84 -70.11 299.18 -77.58 279.42 -77.58C260.54 -77.58 249.56 -70.99 249.56 -55.77V-53.42H257.9V-55.18C257.9 -65.57 264.78 -70.7 279.13 -70.7C293.32 -70.7 300.2 -65.72 300.2 -52.11V-47.86C300.2 -45.52 297.57 -43.47 288.93 -42.59L268.88 -40.25C252.93 -38.35 245.02 -31.18 245.02 -18.88C245.02 -5.27 254.98 1.46 269.76 1.46ZM271.52 -5.71C261.71 -5.71 253.66 -9.07 253.66 -19.47C253.66 -26.79 257.76 -31.91 270.93 -33.52L288.35 -35.42C296.69 -36.45 299.76 -38.06 300.2 -39.81V-26.2C300.2 -19.03 290.98 -5.71 271.52 -5.71Z"/></g><g transform="translate(235.4 858.5)"><path d="M358.75 1.46C372.51 1.46 387.59 -4.83 390.37 -25.18H382.46C379.97 -10.83 369.14 -6 358.6 -6C342.94 -6 330.79 -16.39 330.79 -37.91C330.79 -59.43 342.94 -70.11 358.6 -70.11C369.14 -70.11 379.97 -65.13 382.46 -51.38H390.37C387.59 -71.28 372.36 -77.58 358.75 -77.58C338.99 -77.58 322.45 -64.4 322.45 -37.91C322.45 -11.42 338.99 1.46 358.75 1.46Z"/></g><g transform="translate(235.4 858.5)"><path d="M435.3 1.46C448.62 1.46 461.5 -3.66 466.77 -20.35H458.72C454.62 -8.49 444.67 -5.56 435.45 -5.56C418.32 -5.56 408.81 -15.52 408.22 -35.28H467.36C467.65 -36.59 467.8 -38.06 467.8 -40.54C467.8 -64.84 454.18 -77.58 434.57 -77.58C415.25 -77.58 399.73 -65.28 399.73 -37.76C399.73 -11.56 413.93 1.46 435.3 1.46ZM408.22 -42.15C409.1 -61.33 420.08 -70.55 434.42 -70.55C449.5 -70.55 459.31 -60.89 459.45 -42.15Z"/></g><g transform="translate(235.4 858.5)"><path d="M481.41 0H490.04V-42.15C490.04 -57.67 498.68 -69.38 515.22 -69.38C517.12 -69.38 518.88 -69.23 520.64 -68.94V-76.26C519.03 -76.84 516.83 -76.99 515.07 -76.99C499.41 -76.99 492.24 -66.45 490.34 -59.57H490.04V-76.11H481.41Z"/></g></g></svg>
+        <span>Proceso de la creación del maquillaje</span>
+      </div>
+      <button class="play" aria-label="Reproducir el vídeo del proceso de la creación del maquillaje"><img src="assets/dj/img/play_hilo-blanco.svg" alt="" width="240" height="240"></button>
+    </div>
+  </section>
+
+  <!-- 6. Fotografías del proceso: aparecen al bajar -->
+  <section class="wrap fotos-proceso">
+    <h2 class="etiqueta">Fotografías del proceso</h2>
+    <div class="fp-rejilla">
+      <img class="aparece fp-4989" src="assets/reglacer/img/img_4989.webp" alt="Plató de la sesión: cama con sábanas rojas, copa de vino y foco con softbox" loading="lazy">
+      <div class="fp-col">
+        <img class="aparece fp-5020" data-retraso=".06" src="assets/reglacer/img/img_5020.webp" alt="Fotografías impresas de las cuatro fases ordenadas sobre una mesa" loading="lazy">
+        <img class="aparece fp-5073" data-retraso=".06" src="assets/reglacer/img/img_5073.webp" alt="Pruebas impresas con las etiquetas de cada fase del ciclo" loading="lazy">
+      </div>
+    </div>
+    <img class="aparece fp-5021" src="assets/reglacer/img/img_5021.webp" alt="Selección de las fotografías impresas, agrupadas por fases sobre la mesa" loading="lazy">
+  </section>
+</main>
+
+<!-- Pie de página común (logo escrito con hilo + email e Instagram): lo rellena assets/pie.js -->
+<footer class="pie" id="contacto"></footer>
+
+<script src="assets/thread.js"></script>
+<script src="assets/logo-glyphs.js"></script>
+<script src="assets/pie.js"></script>
+<script src="assets/proyecto.js"></script>
+<script src="assets/vendor/page-flip.browser.js"></script>
+<script src="assets/paso-pagina.js"></script>
+<script>
+const { reduced, clamp, flecha } = PROYECTO;
+
+/* ---------- Título: la «sangre» baja despacio formando las letras ----------
+   Una máscara con forma de líquido: un frente que desciende con regueros (gotas) que se adelantan,
+   como cuando la sangre resbala por una pared. Caja de las letras: x 244–756, y 756–889. */
+(function () {
+  const liq = document.getElementById('liquido');
+  const titulo = document.getElementById('titulo-reglacer');
+  const X0 = 236, X1 = 764, Y0 = 557, Y1 = 722;   // caja de las letras (subidas a la altura del final de la nariz)
+  if (reduced) { titulo.removeAttribute('mask'); return; }
+  // regueros: posición, anchura, largo máximo, cuándo empiezan y cuánto tardan (s)
+  let semilla = 7;
+  const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+  const regueros = Array.from({ length: 14 }, (_, i) => ({
+    x: X0 + 20 + (i + azar() * 0.8) * (X1 - X0 - 40) / 14,
+    w: 4 + azar() * 7,
+    largo: 30 + azar() * 80,
+    t0: 0.1 + azar() * 0.9,
+    dur: 1.2 + azar() * 1.2,
+  }));
+  const DUR = 3.4;   // segundos hasta que el título está completo
+  const suave = (t) => t * t * (3 - 2 * t);
+  let inicio = null;
+  function frame(now) {
+    if (inicio === null) inicio = now;
+    const t = (now - inicio) / 1000 - 0.3;
+    // el frente principal baja despacio y con aceleración de líquido espeso
+    const pf = clamp(t / DUR);
+    const frente = Y0 - 6 + (Y1 + 30 - Y0) * (1 - Math.pow(1 - pf, 1.6)) * pf ** 0.35;
+    let d = `M${X0 - 20} ${Y0 - 40} L${X1 + 20} ${Y0 - 40}`;
+    for (let x = X1 + 20; x >= X0 - 20; x -= 3) {
+      let y = frente + 2.4 * Math.sin(x * 0.045 + t * 1.3) + 1.6 * Math.sin(x * 0.13 - t * 0.7);
+      for (const r of regueros) {
+        const u = (x - r.x) / r.w;
+        if (Math.abs(u) >= 1) continue;
+        const pr = suave(clamp((t - r.t0) / r.dur));
+        y += r.largo * pr * Math.pow(1 - u * u, 0.45);      // punta redondeada de la gota
+      }
+      d += ` L${x} ${Math.max(Y0 - 40, y).toFixed(1)}`;
+    }
+    liq.setAttribute('d', d + 'Z');
+    if (t < DUR + 0.2) requestAnimationFrame(frame);
+    else titulo.removeAttribute('mask');               // al terminar, el título queda limpio
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- Fotolibro: 32 páginas con tapas duras (StPageFlip) ---------- */
+(function () {
+  const total = 32;
+  const libro = document.getElementById('libro');
+  libro.innerHTML = Array.from({ length: total }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    const dura = i === 0 || i === total - 1 ? ' data-density="hard"' : '';
+    const alt = i === 0 ? 'Portada del fotolibro Reglacer' : i === total - 1 ? 'Contraportada del fotolibro' : `Página ${i} del fotolibro`;
+    return `<div class="pagina"${dura}><img data-src="assets/reglacer/libro/pagina_${n}.webp" alt="${alt}" draggable="false"></div>`;
+  }).join('');
+  const imgs = [...libro.querySelectorAll('img')];
+  const cargar = (desde, hasta) => imgs.slice(Math.max(0, desde), hasta).forEach((im) => { if (!im.src) im.src = im.dataset.src; });
+  cargar(0, 5);
+  // alto máximo de página: lo que cabe en la pantalla dejando sitio al título, las flechas y la ayuda
+  const barra = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--barra')) || 80;
+  const altoMax = Math.round(Math.min(900, Math.max(300, innerHeight - barra - 250)));
+  const flip = new St.PageFlip(libro, {
+    width: 600, height: 900,             // una página del fotolibro (proporción 2:3)
+    size: 'stretch', minWidth: 150, maxWidth: Math.round(altoMax * 2 / 3), minHeight: 225, maxHeight: altoMax,
+    showCover: true, usePortrait: true, maxShadowOpacity: 0.4, mobileScrollSupport: false, flippingTime: 1000,
+  });
+  flip.loadFromHTML(libro.querySelectorAll('.pagina'));
+  const controles = document.getElementById('libro-controles');
+  const ant = flecha('ant', 'Página anterior'), sig = flecha('sig', 'Página siguiente');
+  controles.prepend(ant); controles.append(sig);
+  const contador = document.getElementById('libro-contador');
+  const actualizar = (i) => {
+    cargar(i - 2, i + 6);
+    const unaPagina = flip.getOrientation && flip.getOrientation() === 'portrait';
+    contador.textContent = i === 0 ? 'Portada' : i >= total - 1 ? 'Contraportada'
+      : unaPagina ? `Página ${i} de ${total - 2}` : `Páginas ${i}–${Math.min(i + 1, total - 2)} de ${total - 2}`;
+    ant.disabled = i === 0; sig.disabled = i >= total - 1;
+  };
+  flip.on('flip', (e) => actualizar(e.data));
+  actualizar(0);
+
+  // tapas de cartón que asoman alrededor de las páginas cuando el libro está abierto
+  const tapas = document.createElement('div');
+  tapas.className = 'tapas'; tapas.setAttribute('aria-hidden', 'true');
+  libro.prepend(tapas);
+  const colocarTapas = () => {
+    const r = flip.getBoundsRect(), bloque = libro.querySelector('.stf__block');
+    const horiz = flip.getOrientation() === 'landscape';
+    const s = flip.getPageCollection().getCurrentSpreadIndex(), n = flip.getPageCollection().getSpread().length;
+    const m = Math.max(4, Math.round(r.pageWidth * 0.022));        // lo que sobresale el cartón
+    const x = bloque.offsetLeft + r.left + (horiz ? 0 : r.pageWidth), w = horiz ? 2 * r.pageWidth : r.pageWidth;
+    Object.assign(tapas.style, { left: x - m + 'px', top: bloque.offsetTop + r.top - m + 'px', width: w + 2 * m + 'px', height: r.height + 2 * m + 'px' });
+    tapas.classList.toggle('abiertas', horiz && s > 0 && s < n - 1);
+  };
+  flip.on('flip', colocarTapas);
+  flip.on('changeOrientation', colocarTapas);
+  addEventListener('resize', () => requestAnimationFrame(colocarTapas));
+  colocarTapas();
+  // flechas y teclado: paso de página sencillo y minimalista (arrastrar la esquina sigue funcionando)
+  const paso = pasoPagina(flip, libro, { duracion: 640 });
+  ant.addEventListener('click', paso.anterior);
+  sig.addEventListener('click', paso.siguiente);
+  libro.tabIndex = 0;
+  libro.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); paso.siguiente(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); paso.anterior(); }
+  });
+})();
+
+/* ---------- Bocetos: un trazo de lápiz los va descubriendo, uno detrás de otro ---------- */
+(function () {
+  const svgs = [...document.querySelectorAll('#bocetos-fila svg')];
+  const trazos = svgs.map((svg, k) => {
+    const [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number);
+    // garabato en zigzag que va cubriendo el boceto de arriba abajo, como al sombrear a lápiz
+    const paso = 150;
+    let d = '', y = -40, dir = 1;
+    while (y < H + 160) {
+      const a = dir > 0 ? -80 : W + 80, b = dir > 0 ? W + 80 : -80;
+      d += (d ? ` L${a} ${y}` : `M${a} ${y}`) + ` C${(a * 2 + b) / 3} ${y - 50} ${(a + b * 2) / 3} ${y + 50} ${b} ${y + 22}`;
+      y += paso; dir *= -1;
+    }
+    svg.innerHTML = `<defs>
+      <filter id="lapiz${k}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="${k + 3}"/><feDisplacementMap in="SourceGraphic" scale="60"/></filter>
+      <mask id="dibujo${k}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="${W + 200}" height="${H + 200}">
+        <path d="${d}" fill="none" stroke="#fff" stroke-width="230" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${reduced ? 0 : 1}" filter="url(#lapiz${k})"/>
+      </mask></defs>
+      <image href="${svg.dataset.src}" width="${W}" height="${H}" mask="url(#dibujo${k})"/>`;
+    return svg.querySelector('mask path');
+  });
+  if (reduced) return;
+  new IntersectionObserver((en, io) => {
+    if (!en[0].isIntersecting) return;
+    io.disconnect();
+    const t0 = performance.now(), dur = 2900, escalon = 600;
+    const anim = (now) => {
+      let sigue = false;
+      trazos.forEach((tr, i) => {
+        const t = clamp((now - t0 - i * escalon) / dur);
+        const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        tr.setAttribute('stroke-dashoffset', (1 - e).toFixed(4));
+        if (t < 1) sigue = true;
+      });
+      if (sigue) requestAnimationFrame(anim);
+    };
+    requestAnimationFrame(anim);
+  }, { threshold: 0.25 }).observe(document.getElementById('bocetos-fila'));
+})();
+</script>
+</body>
+</html>

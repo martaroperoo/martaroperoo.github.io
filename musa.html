@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSA · Marta Ropero</title>
+<link rel="icon" type="image/svg+xml" href="assets/oro/img/logo-mr.svg">
+<meta name="description" content="Sesión de fotografía de moda en estudio con peluquería y maquillaje de hilos: la historia de una musa atrapada en un marco.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pie.css">
+<link rel="stylesheet" href="assets/proyecto.css">
+<style>
+  /* ====== Diseño de Figma: MUSA_PC_01 ====== */
+  .portada { background: #0d0b0b; }
+  .portada > img { object-position: 50% 53%; }   /* mismo encuadre que en Figma: la palabra MUSA en el centro */
+
+  .intro { margin-top: 136px; }
+  .intro p { max-width: 906px; }
+
+  .post-zona { margin-top: 148px; }
+
+  /* ====== Proceso ====== */
+  .proceso { margin-top: 230px; }
+  .proceso h2 { font-size: 32px; font-weight: 700; margin: 0 0 20px; }
+  .proceso p { font-size: 20px; line-height: 1.3; margin: 0; max-width: 828px; }
+
+  /* ====== Memoria: presentación que se pasa de página con un fundido ====== */
+  /* la presentación y sus flechas caben enteras en la pantalla */
+  .memoria { margin-top: 220px; width: min(var(--contenido), calc((var(--alto-util) - 70px) * 16 / 9)); }
+  .presentacion { position: relative; aspect-ratio: 16 / 9; background: #111; overflow: hidden; cursor: pointer; touch-action: pan-y; }
+  .presentacion img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .9s ease; user-select: none; -webkit-user-drag: none; }
+  .presentacion img.activa { opacity: 1; }
+  .pres-controles { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 26px; font-size: 16px; }
+  .pres-controles .contador { min-width: 9ch; text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* ====== Fotografías finales: cinta lenta a todo lo ancho ====== */
+  .finales { margin-top: 260px; }
+  .finales .cinta-pista { --cinta-h: min(calc(726 / 1920 * 100vw), var(--alto-util)); --cinta-gap: calc(32 / 1920 * 100vw); --cinta-dur: 110s; }
+
+  .pie { margin-top: 400px; }
+
+  @media (max-width: 1500px) {
+    .intro { margin-top: 110px; }
+    .proceso, .memoria, .finales { margin-top: 180px; }
+  }
+  @media (max-width: 1099px) {
+    .intro { margin-top: 64px; }
+    .post-zona { margin-top: 110px; }
+    .proceso, .memoria, .finales { margin-top: 130px; }
+    .proceso p { font-size: 19px; }
+    .finales .cinta-pista { --cinta-h: 46vw; --cinta-gap: 18px; }
+    .pie { margin-top: 180px; }
+  }
+  @media (max-width: 699px) {
+    .intro { margin-top: 44px; }
+    .post-zona { margin-top: 80px; }
+    .proceso, .memoria, .finales { margin-top: 96px; }
+    .proceso h2 { font-size: 26px; }
+    .proceso p { font-size: 17px; line-height: 1.4; }
+    .pres-controles { gap: 14px; margin-top: 16px; }
+    .finales .cinta-pista { --cinta-h: 80vw; --cinta-gap: 12px; }
+    .pie { margin-top: 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .presentacion img { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="assets/oro/img/logo-mr.svg" alt="" width="55" height="55"><span>Marta Ropero</span></a>
+    <nav aria-label="Principal">
+      <a href="index.html#proyectos">Proyectos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<!-- en el móvil, Proyectos · Sobre mí · Contacto van en un menú de hamburguesa -->
+<script src="assets/menu.js"></script>
+
+<main id="contenido">
+  <!-- 1. Portada -->
+  <section class="portada">
+    <img src="assets/musa/img/portada.webp" alt="Retrato de la modelo con hilos rojos y amarillos sobre la cara y la palabra MUSA" width="1920" height="2400" fetchpriority="high">
+  </section>
+
+  <!-- 2. Título y texto -->
+  <section class="wrap intro">
+    <h1>MUSA</h1>
+    <p class="meta">2025 · Fotografía de moda · Fotografía, peluquería y maquillaje con hilos</p>
+    <p>Es una sesión de <strong>fotografía artística en estudio</strong>. Cuenta la historia de una musa: una obra de arte que alguien pintó y dejó atrapada en un marco, creada solo para ser mirada y admirada. Ella quiere vivir para sí misma y no que la juzguen por su belleza exterior, y eso le provoca frustración, tristeza y melancolía. Yo fui la <strong>fotógrafa</strong> e hice la <strong>peluquería y el maquillaje de hilos</strong>. Conté con Lorena Rodríguez para el resto del maquillaje y con Diana Maurate como modelo.</p>
+  </section>
+
+  <!-- 3. Post de Instagram: carrusel dentro del recuadro de hilo rojo -->
+  <section class="post-zona">
+    <h2 class="etiqueta">Post de instagram</h2>
+    <div class="post-marco">
+      <div class="carrusel-ig" aria-roledescription="carrusel" aria-label="Post de Instagram de MUSA">
+        <div class="ig-pista">
+          <img src="assets/musa/img/carrusel/01.webp" alt="MUSA" draggable="false">
+          <img data-src="assets/musa/img/carrusel/02.webp" alt="MUSA. Impotencia y belleza" draggable="false">
+          <img data-src="assets/musa/img/carrusel/03.webp" alt="MUSA. Determinación" draggable="false">
+          <img data-src="assets/musa/img/carrusel/04.webp" alt="MUSA. Mucho más allá de la apariencia" draggable="false">
+          <img data-src="assets/musa/img/carrusel/05.webp" alt="MUSA. Complicada en el interior" draggable="false">
+          <img data-src="assets/musa/img/carrusel/06.webp" alt="MUSA. No soy solo mi rostro" draggable="false">
+          <img data-src="assets/musa/img/carrusel/07.webp" alt="MUSA. Tengo historia" draggable="false">
+          <img data-src="assets/musa/img/carrusel/08.webp" alt="MUSA. Mi presente está escrito por mi pasado" draggable="false">
+          <img data-src="assets/musa/img/carrusel/09.webp" alt="MUSA. Mírame también por dentro" draggable="false">
+          <img data-src="assets/musa/img/carrusel/10.webp" alt="MUSA. Conóceme detrás de mis facciones" draggable="false">
+        </div>
+      </div>
+      <img class="marco" src="assets/moral/img/marco.svg" alt="" width="950" height="1197">
+    </div>
+  </section>
+
+  <!-- 4. Proceso -->
+  <section class="wrap proceso">
+    <h2>Proceso</h2>
+    <p>Hice una búsqueda de referentes para la iluminación y el maquillaje. El día previo a la sesión hice una prueba de maquillaje en mi propia cara para asegurarme de que todo funcionaba. Ya en la sesión, le hice a la modelo unas trenzas boxeadoras que acompañaban la textura de los hilos. Usé un fondo negro para ganar contraste y una iluminación Rembrandt con un único flash con beauty dish y un corcho negro. Después añadí un contraluz para conseguir un tono más dramático. Durante la sesión sonaban canciones de Lana del Rey y Radiohead para que la modelo entrara en ese estado melancólico. Por último, hice la selección y el revelado en Lightroom, en color y en blanco y negro, y retoqué los detalles en Photoshop.</p>
+  </section>
+
+  <!-- 5. Memoria: presentación con fundido entre páginas -->
+  <section class="wrap memoria">
+    <h2 class="etiqueta">Memoria</h2>
+    <div class="presentacion" id="presentacion" tabindex="0" aria-roledescription="presentación" aria-label="Memoria del proyecto Fashion shooting"></div>
+    <div class="pres-controles" id="pres-controles">
+      <span class="contador" id="pres-contador" aria-live="polite">1 / 37</span>
+    </div>
+  </section>
+
+  <!-- 6. Fotografías finales editadas: cinta lenta -->
+  <section class="finales">
+    <div class="wrap"><h2 class="etiqueta">Fotografías finales editadas</h2></div>
+    <div class="cinta-fila ancho-total">
+      <div class="cinta-pista" data-fotos='[
+        ["assets/musa/img/finales/03.webp","Fotografía final de MUSA: retrato con maquillaje de hilos"],
+        ["assets/musa/img/finales/01.webp","Fotografía final de MUSA: la foto elegida"],
+        ["assets/musa/img/finales/05.webp","Fotografía final de MUSA: retrato con maquillaje de hilos"],
+        ["assets/musa/img/finales/02.webp","Fotografía final de MUSA: retrato con maquillaje de hilos"],
+        ["assets/musa/img/finales/06.webp","Fotografía final de MUSA: retrato con maquillaje de hilos"],
+        ["assets/musa/img/finales/04.webp","Fotografía final de MUSA: retrato con maquillaje de hilos"],
+        ["assets/musa/img/finales/07.webp","Fotografía final de MUSA: retrato con maquillaje de hilos"],
+        ["assets/musa/img/finales/08.webp","Fotografía final de MUSA: retrato con maquillaje de hilos"],
+        ["assets/musa/img/finales/09.webp","Fotografía final de MUSA: retrato con maquillaje de hilos"]
+      ]'></div>
+    </div>
+  </section>
+</main>
+
+<!-- Pie de página común (logo escrito con hilo + email e Instagram): lo rellena assets/pie.js -->
+<footer class="pie" id="contacto"></footer>
+
+<script src="assets/thread.js"></script>
+<script src="assets/logo-glyphs.js"></script>
+<script src="assets/pie.js"></script>
+<script src="assets/proyecto.js"></script>
+<script>
+/* ---------- Memoria: 37 páginas que se pasan con un fundido ---------- */
+(function () {
+  const { flecha, clamp } = PROYECTO;
+  const total = 37;
+  const caja = document.getElementById('presentacion');
+  caja.innerHTML = Array.from({ length: total }, (_, i) =>
+    `<img data-src="assets/musa/img/memoria/${String(i + 1).padStart(2, '0')}.webp" alt="Memoria Fashion shooting, página ${i + 1} de ${total}" draggable="false">`).join('');
+  const imgs = [...caja.children];
+  const controles = document.getElementById('pres-controles');
+  const contador = document.getElementById('pres-contador');
+  const ant = flecha('ant', 'Página anterior'), sig = flecha('sig', 'Página siguiente');
+  controles.prepend(ant); controles.append(sig);
+  let i = 0;
+  const cargar = (k) => { const im = imgs[k]; if (im && !im.src) im.src = im.dataset.src; };
+  function ir(k) {
+    k = clamp(k, 0, total - 1);
+    [k, k + 1, k - 1].forEach(cargar);
+    imgs[i].classList.remove('activa');
+    i = k;
+    imgs[i].classList.add('activa');
+    contador.textContent = `${i + 1} / ${total}`;
+    ant.disabled = i === 0; sig.disabled = i === total - 1;
+  }
+  ir(0);
+  ant.addEventListener('click', () => ir(i - 1));
+  sig.addEventListener('click', () => ir(i + 1));
+  // clic en la mitad derecha = siguiente, en la izquierda = anterior; también se puede deslizar
+  let x0 = null;
+  caja.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  caja.addEventListener('pointerup', (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) return ir(i - Math.sign(dx));
+    const r = caja.getBoundingClientRect();
+    ir(e.clientX - r.left > r.width / 2 ? i + 1 : i - 1);
+  });
+  caja.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); ir(i + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); ir(i - 1); }
+  });
+})();
+</script>
+</body>
+</html>

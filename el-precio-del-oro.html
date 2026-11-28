@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El precio del oro · Marta Ropero</title>
+<link rel="icon" type="image/svg+xml" href="assets/oro/img/logo-mr.svg">
+<meta name="description" content="Opening de serie sobre cinco gimnastas de rítmica: rotoscopia en Procreate, 3D en Blender, mixed-media y After Effects.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pie.css">
+<link rel="stylesheet" href="assets/proyecto.css">
+<style>
+  /* ====== Diseño de Figma: El Precio del Oro_PC_01 ====== */
+
+  /* ====== 1. Portada: fotograma de la rotoscopia + logotipo animado (el mismo vídeo del logotipo de After Effects) ====== */
+  .portada { background: #000; }
+  /* se enseña la parte de abajo de la foto para que la gimnasta no quede cortada */
+  .portada > img { animation-duration: 1.6s; object-position: 50% 92%; }
+  /* el vídeo del logotipo tiene fondo negro: con «screen» el negro desaparece y solo queda el amarillo encima de la foto */
+  /* «top» calculado igual que el encuadre de la foto: el logotipo se mueve con ella aunque la portada se acorte */
+  .logo-animado { position: absolute; left: calc(566 / 1920 * 100%); top: calc((100% - 100vw * 1080 / 1920) * .92 + 100vw * 160 / 1920); width: calc(1328 / 1920 * 100%); height: auto;
+    aspect-ratio: 16 / 9; mix-blend-mode: screen; pointer-events: none; }
+
+  /* ====== 2. Texto principal ====== */
+  /* alineado a la izquierda, en el margen del contenido (no centrado) */
+  .intro { margin-top: 146px; }
+  .intro > * { max-width: 714px; }
+  .intro p { margin-bottom: 1.25em; }
+
+  /* ====== 3. Vídeo completo ====== */
+  .video-oro { margin-top: 66px; }
+
+  /* ====== 4. Hilo negro + Proceso ====== */
+  .proceso { display: grid; grid-template-columns: minmax(0, 696fr) minmax(0, 704fr); column-gap: calc(40 / 1440 * 100%); align-items: center; margin-top: 170px; }
+  .proceso .hilo img { width: 100%; height: auto; display: block; }
+  .proceso h2 { font-size: 32px; font-weight: 700; margin: 0 0 24px; }
+  .proceso p { font-size: 20px; line-height: 1.25; margin: 0; }
+  .proceso strong { font-weight: 600; }
+
+  /* ====== 5. Storyboard: las viñetas aparecen seguidas, rápido y solas (sin depender del ratón) ====== */
+  .storyboard { margin-top: 190px; }
+  .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(29 / 1440 * var(--contenido)) calc(32 / 1440 * 100%); }
+  .story-grid img { width: 100%; aspect-ratio: 457 / 257; object-fit: cover; display: block;
+    opacity: 0; transform: translateY(18px) scale(.965); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 120ms); }
+  .story-grid.visible img { opacity: 1; transform: none; }
+
+  /* ====== 6. Blender y bocetos (aparecen con un fundido) ====== */
+  .proceso-visual { position: relative; margin-top: 260px; display: grid; grid-template-columns: minmax(0, 701fr) minmax(0, 710fr); column-gap: calc(29 / 1440 * 100%); align-items: start; }
+  .proceso-visual figure { margin: 0; }
+  .proceso-visual .etiqueta { margin-bottom: 30px; }
+  .pv-blender img { width: 100%; aspect-ratio: 701 / 370; object-fit: cover; display: block; }
+  .pv-dibujos { position: relative; aspect-ratio: 710 / 410; }
+  .pv-dibujos img { position: absolute; height: auto; object-fit: contain; }
+  .pv-b4 { left: 0; top: 0; width: calc(386 / 710 * 100%); aspect-ratio: 386 / 389; }
+  .pv-b1 { left: calc(362 / 710 * 100%); top: 0; width: calc(348 / 710 * 100%); aspect-ratio: 348 / 406; }
+  .fundido { opacity: 0; transform: translateY(28px); transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .fundido.visible { opacity: 1; transform: none; }
+
+  /* ====== 7. Fotogramas de la rotoscopia: cinta lenta a todo lo ancho ====== */
+  .rotoscopia { margin-top: 250px; }
+  .rotoscopia .cinta-pista { --cinta-h: calc(345 / 1920 * 100vw); --cinta-gap: calc(41 / 1920 * 100vw); --cinta-dur: 100s; }
+
+  /* ====== 8. Mixed-media: abanico (más lento) + flotación ====== */
+  .mixed { margin-top: 230px; overflow-x: clip; overflow-y: visible; }
+  .abanico { position: relative; width: calc(1000 / 1440 * 100%); margin: 0 auto; aspect-ratio: 1000 / 620; }
+  .carta {
+    position: absolute; left: var(--x); top: var(--y); width: var(--w);
+    translate: -50% -50%; rotate: var(--r); transform-origin: 50% 90%;
+    transition: left 2.4s cubic-bezier(.2,.8,.2,1), top 2.4s cubic-bezier(.2,.8,.2,1), rotate 2.4s cubic-bezier(.2,.8,.2,1), opacity 1.2s ease;
+    transition-delay: var(--d);
+  }
+  .abanico:not(.abierto) .carta { left: 22%; top: 60%; rotate: -38deg; opacity: 0; }
+  .carta img { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+  .abanico.flotando .carta img { animation: flotar var(--f) ease-in-out infinite alternate; animation-delay: var(--fd); }
+  @keyframes flotar {
+    from { transform: translateY(-5px) rotate(-0.8deg); }
+    to   { transform: translateY(6px) rotate(0.9deg); }
+  }
+  .mixed .etiqueta { text-align: center; margin: 90px 0 0; }
+
+  /* PORTÁTIL */
+  @media (max-width: 1500px) {
+    .intro { margin-top: 110px; }
+    .storyboard, .proceso-visual, .rotoscopia, .mixed { margin-top: 190px; }
+  }
+  /* TABLET */
+  @media (max-width: 1099px) {
+    .intro { margin-top: 64px; max-width: none; }
+    .video-oro { margin-top: 40px; }
+    .proceso { grid-template-columns: 1fr; margin-top: 100px; }
+    .proceso .hilo { width: 72%; }
+    .proceso .texto { padding-top: 28px; }
+    .proceso h2 { font-size: 30px; margin-bottom: 16px; }
+    .proceso p { font-size: 19px; line-height: 1.3; }
+    .storyboard, .proceso-visual, .rotoscopia, .mixed { margin-top: 130px; }
+    .proceso-visual { grid-template-columns: 1fr; row-gap: 64px; }
+    .rotoscopia .cinta-pista { --cinta-h: 30vw; --cinta-gap: 20px; }
+    .abanico { width: 88%; }
+    .mixed .etiqueta { margin-top: 64px; }
+  }
+  /* MÓVIL */
+  @media (max-width: 699px) {
+    .intro { margin-top: 44px; }
+    .proceso .hilo { width: 92%; }
+    .proceso h2 { font-size: 26px; }
+    .proceso p { font-size: 17px; line-height: 1.4; }
+    .storyboard, .proceso-visual, .rotoscopia, .mixed { margin-top: 96px; }
+    .story-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .proceso-visual { row-gap: 48px; }
+    .rotoscopia .cinta-pista { --cinta-h: 48vw; --cinta-gap: 12px; }
+    .mixed { width: 100%; padding-top: 12px; }
+    .abanico { width: 112%; margin-left: -6%; }
+    .mixed .etiqueta { margin-top: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .story-grid img, .fundido { opacity: 1 !important; transform: none !important; transition: none; }
+    .abanico .carta { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="assets/oro/img/logo-mr.svg" alt="" width="55" height="55"><span>Marta Ropero</span></a>
+    <nav aria-label="Principal">
+      <a href="index.html#proyectos">Proyectos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<!-- en el móvil, Proyectos · Sobre mí · Contacto van en un menú de hamburguesa -->
+<script src="assets/menu.js"></script>
+
+<main id="contenido">
+  <!-- 1. Portada con el logotipo animado -->
+  <section class="portada">
+    <img src="assets/oro/img/portada.webp" alt="Fotograma de la rotoscopia: gimnasta tumbada en trazo blanco sujetando un aro rojo" width="1920" height="1080" fetchpriority="high">
+    <video class="logo-animado" id="logo-animado" src="assets/oro/video/logo-animado.mp4" muted playsinline preload="auto" aria-label="Logotipo animado de El precio del oro"></video>
+  </section>
+
+  <!-- 2. Título y texto -->
+  <section class="wrap intro">
+    <h1>El precio del oro</h1>
+    <p class="meta">2026 · Opening de serie · Rotoscopia en Procreate, 3D en Blender, mixed-media y After Effects</p>
+    <p>Este proyecto se basó en la creación de un <strong>opening</strong> para una serie ficticia sobre cinco gimnastas de rítmica en un Centro de Alto Rendimiento.</p>
+    <p>Combina rotoscopia 2D dibujada fotograma a fotograma, animación 3D y mixed-media, con una estética de trazo blanco sobre negro y toques de rojo y amarillo.</p>
+  </section>
+
+  <!-- 3. Vídeo completo (controles, sonido y pantalla completa al pulsar el play) -->
+  <section class="wrap video-oro">
+    <div class="video">
+      <video preload="none" playsinline poster="assets/oro/img/portada_video.webp">
+        <source src="assets/oro/video/el-precio-del-oro.mp4" type="video/mp4">
+      </video>
+      <div class="velo"></div>
+      <button class="play" aria-label="Reproducir el vídeo completo de El precio del oro"><img src="assets/dj/img/play_hilo-blanco.svg" alt="" width="240" height="240"></button>
+    </div>
+  </section>
+
+  <!-- 4. Hilo negro + proceso -->
+  <section class="wrap proceso">
+    <div class="hilo"><img src="assets/oro/img/hilo-negro.webp" alt="" width="1406" height="844" loading="lazy"></div>
+    <div class="texto">
+      <h2>Proceso</h2>
+      <p>Hubo una fase de investigación donde busqué referentes de openings como el de Juno, que me inspiraron para crear el <strong>storyboard</strong> y decidir las técnicas. Después hice la <strong>rotoscopia</strong> sobre vídeos reales de gimnastas y modelé en 3D un pabellón, unas gradas y un pódium con contornos blancos, para no perder la estética. La parte final de <strong>animación mixed-media</strong> la hice a mano. Para terminar, animé el logotipo en <strong>After Effects</strong>, con la cinta, las mazas y los aros formando las letras, y lo monté todo con los créditos y la música.</p>
+    </div>
+  </section>
+
+  <!-- 5. Storyboard -->
+  <section class="wrap storyboard">
+    <h2 class="etiqueta">Storyboard</h2>
+    <div class="story-grid" id="story-grid">
+      <img style="--i:0"  src="assets/oro/img/storyboard_02.webp" alt="Viñeta del storyboard: gimnastas dibujadas en trazo blanco" loading="lazy">
+      <img style="--i:1"  src="assets/oro/img/storyboard_03.webp" alt="Viñeta: gimnastas con cinta roja" loading="lazy">
+      <img style="--i:2"  src="assets/oro/img/storyboard_04.webp" alt="Viñeta: Netflix presents" loading="lazy">
+      <img style="--i:3"  src="assets/oro/img/storyboard_05.webp" alt="Viñeta: Clara Galle" loading="lazy">
+      <img style="--i:4"  src="assets/oro/img/storyboard_06.webp" alt="Viñeta: Carmen Arrufat" loading="lazy">
+      <img style="--i:5"  src="assets/oro/img/storyboard_07.webp" alt="Viñeta: Elisa Hipólito" loading="lazy">
+      <img style="--i:6"  src="assets/oro/img/storyboard_08.webp" alt="Viñeta: Berta Castañé" loading="lazy">
+      <img style="--i:7"  src="assets/oro/img/storyboard_09.webp" alt="Viñeta: Sara Vidorreta" loading="lazy">
+      <img style="--i:8"  src="assets/oro/img/storyboard_10.webp" alt="Viñeta: transición con elementos 3D, el pódium" loading="lazy">
+      <img style="--i:9"  src="assets/oro/img/storyboard_12.webp" alt="Viñeta: productora ejecutiva Marta Rubio" loading="lazy">
+      <img style="--i:10" src="assets/oro/img/storyboard_13.webp" alt="Viñeta: logotipo del título de la serie animado" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 6. Blender y bocetos -->
+  <section class="wrap proceso-visual">
+    <figure class="pv-blender fundido">
+      <figcaption class="etiqueta">Modelado y animación en Blender</figcaption>
+      <img src="assets/oro/img/blender_01.webp" alt="Pabellón y gradas modelados en Blender" loading="lazy" width="702" height="371">
+    </figure>
+    <figure class="fundido" style="--delay:.3s">
+      <figcaption class="etiqueta">Bocetos</figcaption>
+      <div class="pv-dibujos">
+        <img class="pv-b4" src="assets/oro/img/boceto_trazo_04_recorte.webp" alt="Boceto de trazo: gimnastas en círculo unidas por una cinta roja" loading="lazy">
+        <img class="pv-b1" src="assets/oro/img/boceto_trazo_01_recorte.webp" alt="Boceto de trazo en tinta negra: dos gimnastas con cintas" loading="lazy">
+      </div>
+    </figure>
+  </section>
+
+  <!-- 7. Fotogramas de la rotoscopia en bucle -->
+  <section class="rotoscopia">
+    <div class="wrap"><h2 class="etiqueta">Fotogramas de la rotoscopia</h2></div>
+    <div class="cinta-fila ancho-total">
+      <div class="cinta-pista" data-fotos='[
+        ["assets/oro/img/rotoscopia/fotograma_rotoscopia_06.webp","Fotograma de rotoscopia: gimnastas con cinta roja"],
+        ["assets/oro/img/rotoscopia/fotograma_rotoscopia_04.webp","Fotograma de rotoscopia: gimnasta tumbada con aro rojo"],
+        ["assets/oro/img/rotoscopia/fotograma_rotoscopia_09.webp","Fotograma de rotoscopia: gimnasta con cinta roja en espiral"],
+        ["assets/oro/img/rotoscopia/fotograma_rotoscopia_01.webp","Fotograma de rotoscopia"],
+        ["assets/oro/img/rotoscopia/fotograma_rotoscopia_02.webp","Fotograma de rotoscopia"],
+        ["assets/oro/img/rotoscopia/fotograma_rotoscopia_03.webp","Fotograma de rotoscopia"],
+        ["assets/oro/img/rotoscopia/fotograma_rotoscopia_05.webp","Fotograma de rotoscopia"],
+        ["assets/oro/img/rotoscopia/fotograma_rotoscopia_07.webp","Fotograma de rotoscopia"],
+        ["assets/oro/img/rotoscopia/fotograma_rotoscopia_08.webp","Fotograma de rotoscopia"]
+      ]'></div>
+    </div>
+  </section>
+
+  <!-- 8. Mixed-media en abanico -->
+  <section class="wrap mixed">
+    <div class="abanico" id="abanico">
+      <!-- --x/--y: centro de cada tira, --w: ancho, --r: giro, --d: retraso del abanico, --f/--fd: flotación -->
+      <div class="carta" style="--x:11%;  --y:56%; --w:38.6%; --r:-4deg; --d:0s;    --f:3.4s; --fd:-.4s"><img src="assets/oro/img/fan_172.webp" alt="Tira de fotogramas mixed-media: gimnasta y entrenadora" loading="lazy"></div>
+      <div class="carta" style="--x:32.5%;--y:48%; --w:29%;   --r:-7deg; --d:.45s;  --f:3.9s; --fd:-1.2s"><img src="assets/oro/img/fan_174.webp" alt="Tira de fotogramas mixed-media: cinta roja sobre el maillot" loading="lazy"></div>
+      <div class="carta" style="--x:68%;  --y:47%; --w:31.4%; --r:5deg;  --d:1.35s; --f:3.6s; --fd:-2s"><img src="assets/oro/img/fan_175.webp" alt="Tira de fotogramas mixed-media: medalla colgando" loading="lazy"></div>
+      <div class="carta" style="--x:86%;  --y:60%; --w:41.2%; --r:-5deg; --d:1.8s;  --f:4.2s; --fd:-.8s"><img src="assets/oro/img/fan_177.webp" alt="Tira de fotogramas mixed-media: medallas olímpicas amarillas" loading="lazy"></div>
+      <div class="carta" style="--x:46.5%;--y:40%; --w:23.6%; --r:0deg;  --d:.9s;   --f:3.2s; --fd:-1.6s"><img src="assets/oro/img/fan_176.webp" alt="Tira de fotogramas mixed-media: gimnasta de frente" loading="lazy"></div>
+    </div>
+    <h2 class="etiqueta">Mixed-media animation</h2>
+  </section>
+</main>
+
+<!-- Pie de página común (logo escrito con hilo + email e Instagram): lo rellena assets/pie.js -->
+<footer class="pie" id="contacto"></footer>
+
+<script src="assets/thread.js"></script>
+<script src="assets/logo-glyphs.js"></script>
+<script src="assets/pie.js"></script>
+<script src="assets/proyecto.js"></script>
+<script>
+const { reduced } = PROYECTO;
+
+/* ---------- Logotipo animado: se reproduce una vez al abrir la página y se queda en el último fotograma ---------- */
+(function () {
+  const logo = document.getElementById('logo-animado');
+  if (reduced) {   // sin animaciones: se enseña directamente el logotipo completo (último fotograma)
+    const alFinal = () => { logo.currentTime = Math.max(0, logo.duration - 0.05); };
+    if (logo.readyState >= 1) alFinal(); else logo.addEventListener('loadedmetadata', alFinal);
+    return;
+  }
+  const empezar = () => logo.play().catch(() => {});
+  setTimeout(empezar, 500);
+})();
+
+/* ---------- Storyboard, fundidos y abanico al entrar en pantalla ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    if (el.classList.contains('fundido')) el.style.transitionDelay = el.style.getPropertyValue('--delay') || '0s';
+    if (el.id === 'abanico') {
+      el.classList.add('abierto');
+      setTimeout(() => el.classList.add('flotando'), reduced ? 0 : 4400);   // cuando termina de abrirse, flota
+    } else {
+      el.classList.add('visible');
+    }
+    io.unobserve(el);
+  });
+}, { threshold: 0.25 });
+document.querySelectorAll('.fundido, #abanico, #story-grid').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todavía (L.C) · Marta Ropero</title>
+<link rel="icon" type="image/svg+xml" href="assets/oro/img/logo-mr.svg">
+<meta name="description" content="Videoclip de Todavía para L.C, artista urbano de Ciudad Real: planificación, grabación, montaje y corrección de color en DaVinci Resolve.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pie.css">
+<style>
+  /* ====== Colores y medidas del diseño de Figma (Todavía_PC_01) ====== */
+  :root {
+    --rojo: #BB080B; --negro: #191919;
+    --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --contenido: min(1440px, 100vw - 2 * var(--gutter));
+    --barra: 80px;
+    --alto-util: max(380px, calc(100svh - var(--barra) - 130px));
+  }
+  @view-transition { navigation: auto; }
+  body { background: #fff; color: var(--negro); font-family: var(--font); padding-top: var(--barra); }
+  body::before { opacity: 0.25; }
+  .wrap { width: var(--contenido); margin: 0 auto; }
+  .etiqueta { font-weight: 700; font-size: 24px; color: var(--negro); margin: 0; }
+
+  /* ====== Barra superior ====== */
+  .bar { position: fixed; inset: 0 0 auto 0; height: var(--barra); z-index: 18; background: #fff; }
+  .bar::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 5px; background: #fff; }   /* franja blanca bajo el hilo */
+  .bar .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .marca { display: flex; align-items: center; gap: 24px; text-decoration: none; }
+  .marca img { width: 55px; height: 55px; }
+  .marca span { font-weight: 600; font-size: 24px; color: var(--rojo); }
+  .bar nav { display: flex; gap: 40px; }
+  .bar nav a { text-decoration: none; font-weight: 500; font-size: 16px; color: #000; padding: 12px 0; }
+  .bar nav a:hover { color: var(--rojo); }
+
+  /* ====== Portada a todo lo ancho ====== */
+  .portada { position: relative; margin-top: 5px; aspect-ratio: 16 / 9; max-height: calc(100svh - var(--barra) - 5px); width: 100%; overflow: hidden; background: #2f3a3c; }
+  .portada img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; display: block; animation: asentarse 2.4s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes asentarse { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+
+  /* ====== Texto principal ====== */
+  .intro { margin-top: 104px; }
+  .intro h1 { font-size: 64px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; margin: 0 0 22px; }
+  .intro .meta { font-size: 20px; line-height: 1.25; margin: 0 0 34px; }
+  .intro p { font-size: 20px; line-height: 1.22; margin: 0; max-width: 700px; }
+  .intro strong { font-weight: 700; }
+
+  /* ====== Reproductor de YouTube: miniatura + play de hilo; al pulsar se carga el reproductor completo ====== */
+  .yt { position: relative; margin-top: 66px; aspect-ratio: 16 / 9; width: min(100%, calc(var(--alto-util) * 16 / 9)); margin-inline: auto; background: #111; overflow: hidden; }
+  .yt > img, .yt iframe, .yt video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .yt > img { object-fit: cover; }
+  .play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; padding: 0; background: transparent; cursor: pointer; }
+  .play img { width: calc(240 / 1440 * 100%); min-width: 72px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .play:hover img, .play:focus-visible img { transform: scale(1.08); }
+  .yt.playing .play, .yt.playing > img { display: none; }
+
+  /* ====== Planos destacados: aparecen de forma fluida al bajar ====== */
+  .planos { margin-top: 280px; }
+  .fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 30px; }
+  .fotos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; opacity: 0; will-change: opacity, transform; }
+
+  .pie { margin-top: 300px; }
+
+  /* =========== PORTÁTIL =========== */
+  @media (max-width: 1500px) {
+    :root { --barra: 72px; }
+    .marca img { width: 48px; height: 48px; } .marca span { font-size: 22px; }
+    .intro { margin-top: 88px; }
+    .intro h1 { font-size: 58px; }
+    .planos { margin-top: 220px; }
+  }
+  /* =========== TABLET =========== */
+  @media (max-width: 1099px) {
+    :root { --barra: 64px; }
+    .marca { gap: 16px; } .marca img { width: 44px; height: 44px; } .marca span { font-size: 20px; }
+    .bar nav { gap: 32px; }
+    .intro { margin-top: 64px; }
+    .intro h1 { font-size: 48px; }
+    .intro .meta, .intro p { font-size: 19px; }
+    .intro p { line-height: 1.3; }
+    .yt { margin-top: 48px; }
+    .planos { margin-top: 140px; }
+    .fotos { gap: 18px; }
+    .pie { margin-top: 160px; }
+  }
+  /* =========== MÓVIL =========== */
+  @media (max-width: 699px) {
+    :root { --barra: 60px; }
+    .marca span { display: none; } .marca img { width: 40px; height: 40px; }
+    .bar nav { gap: 16px; } .bar nav a { font-size: 14px; }
+    .etiqueta { font-size: 20px; }
+    .intro { margin-top: 44px; }
+    .intro h1 { font-size: 38px; }
+    .intro .meta, .intro p { font-size: 17px; line-height: 1.4; }
+    .yt { margin-top: 36px; }
+    .planos { margin-top: 96px; }
+    .fotos { grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
+    .pie { margin-top: 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portada img { animation: none; }
+    .fotos img { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="assets/oro/img/logo-mr.svg" alt="" width="55" height="55"><span>Marta Ropero</span></a>
+    <nav aria-label="Principal">
+      <a href="index.html#proyectos">Proyectos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<!-- en el móvil, Proyectos · Sobre mí · Contacto van en un menú de hamburguesa -->
+<script src="assets/menu.js"></script>
+
+<main id="contenido">
+  <!-- 1. Portada a todo lo ancho -->
+  <section class="portada">
+    <img src="assets/todavia/img/portada.webp" alt="Portada del videoclip Todavía de L.C: el artista agachado delante de una furgoneta blanca en un campo al atardecer" width="1920" height="1080" fetchpriority="high">
+  </section>
+
+  <!-- 2. Título y texto -->
+  <section class="wrap intro">
+    <h1>TODAVÍA</h1>
+    <p class="meta">2026 · Videoclip · Grabación y edición</p>
+    <p><strong>Videoclip</strong> para L.C, un artista urbano emergente de Ciudad Real, del que me encargué de grabar y editar. Antes de rodar preparé un <strong>itinerario</strong> con las tres localizaciones, los planos de cada una con sus <strong>referencias</strong> y los <strong>horarios</strong>. Con todo planificado salí a grabar y después monté el videoclip en <strong>DaVinci Resolve</strong> donde hice también la corrección de color.</p>
+  </section>
+
+  <!-- 3. Videoclip (YouTube, para verlo con la mejor calidad) -->
+  <section class="wrap">
+    <div class="yt" data-yt="WenQG7cMZo4" data-local="assets/todavia/video/todavia_videoclip.mp4" data-titulo="L.C - Todavía (Videoclip Oficial)">
+      <img src="assets/todavia/img/video_portada.webp" alt="" width="1920" height="1080" loading="lazy">
+      <button class="play" aria-label="Reproducir el videoclip Todavía"><img src="assets/todavia/img/play_hilo-blanco.svg" alt="" width="240" height="240"></button>
+    </div>
+  </section>
+
+  <!-- 4. Planos destacados -->
+  <section class="wrap planos">
+    <h2 class="etiqueta">Planos destacados</h2>
+    <div class="fotos" id="fotos">
+      <img src="assets/todavia/img/fotograma_02.webp" alt="L.C con gorra roja en un puente peatonal al atardecer" loading="lazy" width="1408" height="792">
+      <img src="assets/todavia/img/fotograma_04.webp" alt="El grupo con la furgoneta dentro de un túnel de lavado" loading="lazy" width="1408" height="792">
+      <img src="assets/todavia/img/fotograma_07.webp" alt="Primer plano de L.C con gorra roja entre los árboles" loading="lazy" width="1408" height="792">
+      <img src="assets/todavia/img/fotograma_10.webp" alt="L.C de pie en el campo bajo un cielo violeta" loading="lazy" width="1408" height="792">
+      <img src="assets/todavia/img/fotograma_06.webp" alt="Puente atirantado iluminado en tonos violetas con L.C al fondo" loading="lazy" width="1408" height="792">
+      <img src="assets/todavia/img/fotograma_11.webp" alt="L.C con gafas de sol cantando entre los árboles" loading="lazy" width="1408" height="792">
+      <img src="assets/todavia/img/fotograma_09.webp" alt="L.C con sus amigos bajo los árboles a contraluz" loading="lazy" width="1408" height="792">
+      <img src="assets/todavia/img/fotograma_12.webp" alt="L.C de pie sobre unas ruinas con grafitis" loading="lazy" width="1408" height="792">
+    </div>
+  </section>
+</main>
+
+<!-- Pie de página común (en gris muy oscuro): lo rellena assets/pie.js -->
+<footer class="pie pie-oscuro" id="contacto"></footer>
+
+<script src="assets/thread.js"></script>
+<script src="assets/logo-glyphs.js"></script>
+<script src="assets/pie.js"></script>
+<script src="assets/youtube.js"></script>
+<script>
+const { Thread, S, clamp, scrollVelocity } = HILO;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Hilo rojo vivo bajo la barra ---------- */
+const thread = new Thread({ count: 900, color: '#BB080B', repel: 50, damp: 0.6 });
+const vel = scrollVelocity();
+let v = 0, barY = 84;
+const medirBarra = () => { barY = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--barra')); };
+medirBarra(); addEventListener('resize', medirBarra);
+const barLine = (c) => S.line({ x1: -30, y1: barY, x2: c.W + 30, y2: barY, amp: 1.5 + Math.min(3, Math.abs(v) * 0.08), seed: 2, speed: 0.3, freq: 0.7 })(c);
+thread.write(1.6, 0.1);
+
+/* ---------- Planos destacados: cada imagen se funde y sube suavemente al entrar en pantalla
+   (la columna derecha va un poco por detrás para que aparezcan en cascada) ---------- */
+const fotos = [...document.querySelectorAll('#fotos img')];
+function fundirFotos() {
+  const H = innerHeight, dosCol = innerWidth > 699;
+  fotos.forEach((im, i) => {
+    const retraso = dosCol && i % 2 ? H * 0.08 : 0;
+    const p = reduced ? 1 : clamp((H * 0.98 - retraso - im.getBoundingClientRect().top) / (H * 0.4));
+    const e = 1 - Math.pow(1 - p, 2);
+    im.style.opacity = e.toFixed(3);
+    im.style.transform = `translateY(${(1 - e) * 48}px) scale(${0.96 + 0.04 * e})`;
+  });
+}
+
+thread.run(() => { v = vel(); thread.target(barLine, null, 0); fundirFotos(); });
+</script>
+</body>
+</html>

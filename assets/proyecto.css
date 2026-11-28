@@ -1,0 +1,143 @@
+/* =====================================================================
+   Piezas comunes de las páginas de proyecto (Moral o moda, Reglacer, MUSA)
+   Medidas del diseño de Figma a 1920 px: contenido de 1440 px centrado.
+   ===================================================================== */
+:root {
+  --rojo: #BB080B; --negro: #191919; --blanco: #ffffff;
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --contenido: min(1440px, 100vw - 2 * var(--gutter));
+  --barra: 80px;
+  /* alto útil de pantalla: lo que queda bajo la barra menos un respiro para el título de la sección.
+     Las piezas grandes (fotos, vídeos, carruseles) nunca son más altas que esto: se ven enteras sin hacer scroll */
+  --alto-util: max(380px, calc(100svh - var(--barra) - 130px));
+}
+@view-transition { navigation: auto; }
+body { background: var(--blanco); color: var(--negro); font-family: var(--font); padding-top: var(--barra); }
+body::before { opacity: 0.25; }
+.wrap { width: var(--contenido); margin: 0 auto; }
+.etiqueta { font-weight: 700; font-size: 24px; color: var(--rojo); margin: 0 0 30px; }
+.ancho-total { width: 100vw; margin-left: calc(50% - 50vw); }
+
+/* ====== Barra superior (el hilo rojo vivo se dibuja debajo con thread.js) ====== */
+.bar { position: fixed; inset: 0 0 auto 0; height: var(--barra); z-index: 18; background: var(--blanco); }
+.bar::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 5px; background: #fff; }
+.bar .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.marca { display: flex; align-items: center; gap: 24px; text-decoration: none; }
+.marca img { width: 55px; height: 55px; }
+.marca span { font-weight: 600; font-size: 24px; color: var(--rojo); }
+.bar nav { display: flex; gap: 40px; }
+.bar nav a { text-decoration: none; font-weight: 500; font-size: 16px; color: #000; padding: 12px 0; }
+.bar nav a:hover { color: var(--rojo); }
+
+/* ====== Portada a todo lo ancho (1920 × 1080) con el título encima ====== */
+/* ocupa como mucho lo que queda de pantalla bajo la barra: al bajar ya asoma la siguiente parte */
+.portada { position: relative; margin-top: 5px; height: min(calc(100vw * 1080 / 1920), calc(100svh - var(--barra) - 5px)); min-height: 240px; overflow: hidden; background: #222; }
+.portada > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; animation: asentarse 2.4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes asentarse { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+.portada > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* ====== Texto principal ====== */
+.intro { margin-top: 140px; }
+.intro h1 { font-size: 64px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; margin: 0 0 18px; }
+.intro p { font-size: 20px; line-height: 1.25; margin: 0 0 1.1em; }
+.intro .meta { font-size: 20px; line-height: 1.25; margin: 0 0 34px; max-width: 700px; font-weight: 500; }
+/* evita que la última línea de un párrafo se quede con una sola palabra */
+p, h1, h2, figcaption { text-wrap: pretty; }
+.intro strong { font-weight: 700; }
+.dos-col { display: grid; grid-template-columns: minmax(0, 703fr) minmax(0, 703fr); column-gap: calc(33 / 1440 * 100%); }
+.dos-col p:last-child { margin-bottom: 0; }
+
+/* ====== Reproductor: miniatura + play de hilo; al pulsar, controles completos (pausa, sonido, pantalla completa) ====== */
+.video { position: relative; aspect-ratio: 16 / 9; background: #111; overflow: hidden; width: min(100%, calc(var(--alto-util) * 16 / 9)); margin-inline: auto; }
+.video video, .video > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.video.playing video { object-fit: contain; background: #000; }
+.video .velo { position: absolute; inset: 0; background: rgba(0, 0, 0, .28); pointer-events: none; }
+.play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.play img { width: calc(240 / 1440 * 100%); min-width: 72px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.play:hover img, .play:focus-visible img { transform: scale(1.08); }
+.video.playing .play, .video.playing .velo, .video.playing .rotulo { display: none; }
+
+/* ====== Aparición fluida al bajar (la controla proyecto.js según el scroll) ====== */
+.aparece { opacity: 0; will-change: opacity, transform; }
+
+/* ====== Flechas de hilo rojo ====== */
+.flecha-hilo { width: 64px; height: 64px; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.flecha-hilo svg { width: 100%; height: 100%; overflow: visible; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.flecha-hilo:hover svg { transform: translateX(-4px) scale(1.06); }
+.flecha-hilo.sig svg { rotate: 180deg; }
+.flecha-hilo.sig:hover svg { transform: translateX(-4px) scale(1.06); }
+.flecha-hilo:disabled { opacity: .25; cursor: default; }
+.flecha-hilo:disabled svg { transform: none; }
+
+/* ====== Post de Instagram: carrusel dentro del recuadro de hilo rojo ====== */
+.post-zona { margin-top: 200px; }
+/* el recuadro entero (con los puntitos de debajo) cabe en la pantalla */
+.post-zona { --post-ancho: min(calc(var(--contenido) * 950 / 1440), calc((var(--alto-util) - 40px) * 950 / 1199)); }
+.post-zona .etiqueta { width: var(--post-ancho); margin: 0 auto 28px; }
+.post-marco { position: relative; width: var(--post-ancho); aspect-ratio: 950 / 1199; margin: 0 auto; }
+.post-marco > .marco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.carrusel-ig { position: absolute; left: calc(86 / 950 * 100%); top: calc(112 / 1199 * 100%); width: calc(779 / 950 * 100%); aspect-ratio: 4 / 5; }
+.ig-pista { display: flex; gap: 24px; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ig-pista::-webkit-scrollbar { display: none; }
+.ig-pista img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; display: block; user-select: none; -webkit-user-drag: none; }
+.carrusel-ig .flecha-hilo { position: absolute; top: 50%; translate: 0 -50%; width: calc(64 / 779 * 100%); min-width: 40px; height: auto; aspect-ratio: 1; }
+.carrusel-ig .ant { right: calc(100% + 12 / 779 * 100%); }
+.carrusel-ig .sig { left: calc(100% + 12 / 779 * 100%); }
+.ig-puntos { position: absolute; left: 0; right: 0; top: calc(100% + 26px); display: flex; justify-content: center; gap: 9px; }
+.ig-puntos button { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: #d3cfca; cursor: pointer; transition: background .3s, transform .3s; }
+.ig-puntos button[aria-current="true"] { background: var(--rojo); transform: scale(1.3); }
+
+/* ====== Cinta en bucle (fila que avanza despacio) ====== */
+.cinta-fila { overflow: hidden; }
+.cinta-pista { display: flex; gap: var(--cinta-gap, 32px); width: max-content; animation: cinta var(--cinta-dur, 90s) linear infinite; }
+.cinta-pista img { height: var(--cinta-h, 300px); width: auto; display: block; flex: 0 0 auto; }
+.cinta-fila:hover .cinta-pista { animation-play-state: paused; }
+@keyframes cinta { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--cinta-gap, 32px) / 2)); } }
+
+.pie { margin-top: 300px; }
+
+/* =========== PORTÁTIL =========== */
+@media (max-width: 1500px) {
+  :root { --barra: 72px; }
+  .marca img { width: 48px; height: 48px; } .marca span { font-size: 22px; }
+  .intro { margin-top: 110px; }
+  .intro h1 { font-size: 56px; }
+  .post-zona { margin-top: 160px; }
+}
+/* =========== TABLET =========== */
+@media (max-width: 1099px) {
+  :root { --barra: 64px; }
+  .marca { gap: 16px; } .marca img { width: 44px; height: 44px; } .marca span { font-size: 20px; }
+  .bar nav { gap: 32px; }
+  .intro { margin-top: 72px; }
+  .intro h1 { font-size: 46px; }
+  .intro .meta, .intro p { font-size: 19px; line-height: 1.3; }
+  .dos-col { grid-template-columns: 1fr; }
+  .post-zona { margin-top: 110px; }
+  .post-zona { --post-ancho: min(100%, 620px, calc((var(--alto-util) - 40px) * 950 / 1199)); }
+  .pie { margin-top: 160px; }
+}
+/* =========== MÓVIL =========== */
+@media (max-width: 699px) {
+  :root { --barra: 60px; }
+  .marca span { display: none; } .marca img { width: 40px; height: 40px; }
+  .bar nav { gap: 16px; } .bar nav a { font-size: 14px; }
+  .etiqueta { font-size: 20px; margin-bottom: 18px; }
+  .intro { margin-top: 44px; }
+  .intro h1 { font-size: 36px; }
+  .intro .meta, .intro p { font-size: 17px; line-height: 1.4; }
+  .post-zona { margin-top: 80px; }
+  .post-zona { --post-ancho: min(100%, calc((var(--alto-util) - 40px) * 950 / 1199)); }
+  .carrusel-ig .flecha-hilo { min-width: 0; width: 30px; }
+  .carrusel-ig .ant { right: calc(100% + 1px); }
+  .carrusel-ig .sig { left: calc(100% + 1px); }
+  .ig-puntos { top: calc(100% + 14px); gap: 7px; }
+  .ig-puntos button { width: 6px; height: 6px; }
+  .pie { margin-top: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portada > img { animation: none; }
+  .aparece { opacity: 1 !important; transform: none !important; }
+  .cinta-pista { animation: none; }
+  .ig-pista { scroll-behavior: auto; }
+}

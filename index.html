@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marta Ropero · Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="assets/oro/img/logo-mr.svg">
+<meta name="theme-color" content="#edecea">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pie.css">
+<style>
+  @view-transition { navigation: auto; } /* fundido suave al abrir la página de un proyecto */
+  .runway { height: 140vh; position: relative; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+  /* Barra superior: la misma que en las páginas de proyecto (logo pequeño + «Marta Ropero» en rojo).
+     Aparece al bajar, cuando el hilo del principio sube a ser su línea inferior. */
+  :root { --barra: 80px; }
+  /* al saltar a una sección (Proyectos, Sobre mí, Contacto) el título no queda tapado por la barra */
+  html { scroll-padding-top: calc(var(--barra) + 24px); }
+  .bar {
+    position: fixed; inset: 0 0 auto 0; height: var(--barra); z-index: 18; background: var(--paper);
+    opacity: 0; transform: translateY(-8px); transition: opacity .4s, transform .4s; pointer-events: none;
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .bar.on { opacity: 1; transform: none; pointer-events: auto; }
+  .bar::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 5px; background: var(--paper); }   /* franja bajo el hilo: no deja ver el contenido */
+  .bar .wrap { width: var(--contenido); margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .marca { display: flex; align-items: center; gap: 24px; text-decoration: none; }
+  .marca img { width: 55px; height: 55px; }
+  .marca span { font-weight: 600; font-size: 24px; color: var(--rojo); }
+  .bar nav { display: flex; gap: 40px; }
+  .bar nav a { text-decoration: none; font-weight: 500; font-size: 16px; color: #000; padding: 12px 0; }
+  .bar nav a:hover, .bar nav a[aria-current="true"] { color: var(--rojo); }
+  @media (max-width: 1500px) { :root { --barra: 72px; } .marca img { width: 48px; height: 48px; } .marca span { font-size: 22px; } }
+  @media (max-width: 1099px) { :root { --barra: 64px; } .marca { gap: 16px; } .marca img { width: 44px; height: 44px; } .marca span { font-size: 20px; } .bar nav { gap: 32px; } }
+  @media (max-width: 699px) { :root { --barra: 60px; } .marca span { display: none; } .marca img { width: 40px; height: 40px; } .bar nav { gap: 16px; } .bar nav a { font-size: 14px; } }
+
+  main { position: relative; z-index: 10; }
+
+  /* =====================================================================
+     NUEVA PORTADA (diseño de Figma «PORTADA», 10/11/2026): Proyectos, Sobre mí y Contacto
+     ===================================================================== */
+  :root { --paper: #ffffff; --rojo: #BB080B; --negro: #191919; --contenido: min(1440px, 100vw - 2 * var(--gutter)); }
+  body { background: #fff; }
+  body::before { opacity: 0.25; }   /* grano de papel más suave sobre blanco, como en las páginas de proyecto */
+  .seccion { width: var(--contenido); margin: 0 auto; font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--negro); }
+  .seccion h2.grande { font-size: 96px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
+
+  /* ---- Proyectos ---- */
+  .proyectos { padding-top: 130px; }
+  .proyectos .entradilla { font-size: 28px; line-height: 1.5; margin: 16px 0 0; max-width: 683px; }
+  .tarjetas { list-style: none; margin: 47px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(33 / 1440 * 100%) calc(31 / 1440 * 100%); }
+  /* Cada tarjeta: delante la portada, detrás la ficha. Al pasar el ratón gira sobre sí misma. */
+  .tarjeta { aspect-ratio: 1; perspective: 1400px; }
+  .tarjeta a, .tarjeta .giro { display: block; width: 100%; height: 100%; color: inherit; text-decoration: none; }
+  .tarjeta .giro { position: relative; transform-style: preserve-3d; transition: transform .85s cubic-bezier(.2, .75, .25, 1); }
+  .tarjeta:hover .giro, .tarjeta:focus-within .giro, .tarjeta.girada .giro { transform: rotateY(180deg); }
+  .cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+  .cara.delante img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cara.detras {
+    transform: rotateY(180deg); background: #fff; box-shadow: 0 6px 22px rgba(0, 0, 0, .13);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 0 calc(45 / 459 * 100%);
+  }
+  .detras h3 { font-size: 30px; font-weight: 700; line-height: 1.2; margin: 0; }
+  .detras .anio { font-size: 26px; font-weight: 700; margin: 4px 0 0; }
+  .detras .tipo { font-size: 22px; margin: 26px 0 0; line-height: 1.3; }
+  .detras .tecnica { font-size: 17px; margin: 22px 0 0; line-height: 1.4; }
+  .detras .entrar { font-size: 15px; font-weight: 600; color: var(--rojo); margin: 24px 0 0; }
+  .tarjeta a:focus-visible { outline: 3px solid var(--rojo); outline-offset: 6px; }
+
+  /* ---- Hilo recto que separa (se mueve un poco) ---- */
+  .hilo-separador { display: block; width: 100%; height: calc(100vw * 281 / 2032); max-height: 300px; margin: 120px 0 0; }
+
+  /* ---- Sobre mí ---- */
+  .sobre-mi { padding-top: 40px; }
+  .sobre-mi .rejilla { display: grid; grid-template-columns: minmax(0, 706fr) minmax(0, 687fr); column-gap: calc(35 / 1440 * 100%); margin-top: 40px; align-items: stretch; }
+  .sobre-mi p { font-size: 19px; line-height: 1.55; margin: 0 0 1.2em; }
+  .sobre-mi p:last-child { margin-bottom: 0; }
+  .sobre-mi strong { font-weight: 600; }
+  /* La foto empieza en la primera línea del texto y nunca es más alta que la pantalla: mientras se lee el texto
+     se queda fija a la vista (pegada bajo la barra) hasta que termina la sección */
+  .sobre-mi .foto { position: relative; }
+  .sobre-mi img { position: sticky; top: calc(var(--barra) + 24px); margin-top: 6px; width: 100%; height: min(calc(100% - 10px), calc(100svh - var(--barra) - 48px)); object-fit: cover; object-position: 50% 30%; display: block; }
+
+  /* ---- Contacto (con el ovillo que se mueve) ---- */
+  .contacto { position: relative; display: grid; grid-template-columns: minmax(0, 827fr) minmax(0, 613fr); column-gap: 0; margin-top: 10px; align-items: end; }
+  .contacto .ovillo { width: calc(957 / 827 * 100%); margin-left: calc(-141 / 827 * 100%); aspect-ratio: 1339 / 1400; display: block; }
+  .contacto .datos { padding-bottom: calc(80 / 1000 * 100%); }
+  .contacto .datos h2 { margin-bottom: 50px; }
+  .boton-contacto {
+    display: inline-flex; align-items: center; gap: 22px; background: var(--rojo); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 32px; height: 98px; padding: 0 30px 0 6px; margin-top: 27px; transition: background .25s;
+  }
+  .boton-contacto img { width: 90px; height: 90px; }
+  .boton-contacto:hover { background: #8f0608; }
+
+  /* PORTÁTIL */
+  @media (max-width: 1500px) {
+    .seccion h2.grande { font-size: 80px; }
+    .proyectos .entradilla { font-size: 24px; }
+    .detras h3 { font-size: 26px; } .detras .anio { font-size: 22px; }
+    .detras .tipo { font-size: 19px; margin-top: 18px; } .detras .tecnica { font-size: 15px; margin-top: 16px; }
+    .boton-contacto { font-size: 26px; height: 84px; } .boton-contacto img { width: 76px; height: 76px; }
+    .sobre-mi p { font-size: 18px; }
+  }
+  /* TABLET */
+  @media (max-width: 1099px) {
+    .seccion h2.grande { font-size: 64px; }
+    .proyectos { padding-top: 90px; }
+    .proyectos .entradilla { font-size: 21px; }
+    .tarjetas { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .detras h3 { font-size: 24px; } .detras .anio { font-size: 20px; }
+    .sobre-mi .rejilla { grid-template-columns: 1fr; row-gap: 24px; }
+    /* en una columna la foto va debajo del texto, con su proporción original */
+    .sobre-mi img { position: static; height: auto; aspect-ratio: 687 / 918; max-width: 560px; }
+    .contacto { grid-template-columns: 1fr; }
+    .contacto .ovillo { width: 80%; margin: 0 auto; }
+    .contacto .datos { padding-bottom: 0; margin-top: 24px; }
+    .hilo-separador { margin-top: 80px; }
+  }
+  /* MÓVIL */
+  @media (max-width: 699px) {
+    .seccion h2.grande { font-size: 48px; }
+    .proyectos { padding-top: 64px; }
+    .proyectos .entradilla { font-size: 18px; }
+    .tarjetas { grid-template-columns: 1fr; gap: 18px; margin-top: 32px; }
+    .detras h3 { font-size: 26px; }
+    .sobre-mi p { font-size: 17px; }
+    .contacto .datos h2 { margin-bottom: 24px; }
+    .boton-contacto { font-size: 17px; height: 60px; gap: 10px; padding-right: 18px; margin-top: 16px; }
+    .boton-contacto img { width: 52px; height: 52px; }
+    .hilo-separador { margin-top: 56px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#proyectos">Saltar al contenido</a>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="marca" href="#top"><img src="assets/oro/img/logo-mr.svg" alt="" width="55" height="55"><span>Marta Ropero</span></a>
+    <nav aria-label="Principal" id="nav">
+      <a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto-portada">Contacto</a>
+    </nav>
+  </div>
+</header>
+<!-- en el móvil, Proyectos · Sobre mí · Contacto van en un menú de hamburguesa -->
+<script src="assets/menu.js"></script>
+
+<div class="runway" id="top">
+  <div class="stage">
+    <h1 class="sr-only">Marta Ropero, diseño gráfico, animación y fotografía</h1>
+    <p class="cue" id="cue">desliza para enredarlo</p>
+  </div>
+</div>
+
+<main>
+  <!-- PROYECTOS: cada tarjeta gira al pasar el ratón (en el móvil, al tocarla) y muestra su ficha.
+       Las que tienen página llevan un enlace: al hacer clic se entra en el proyecto.
+       Para enlazar una nueva, cambia <div class="giro" tabindex="0"> por <a href="pagina.html"><div class="giro"> … </div></a> -->
+  <section class="seccion proyectos" id="proyectos">
+    <h2 class="grande">Proyectos</h2>
+    <p class="entradilla">Branding, animación, vídeo y fotografía en ocho proyectos. Elige uno y te cuento cómo lo hice, de la idea al resultado final.</p>
+    <ul class="tarjetas">
+      <li class="tarjeta"><a href="el-precio-del-oro.html"><div class="giro">
+        <div class="cara delante"><img src="assets/portada/portadas/01_el_precio_del_oro.webp" alt="El precio del oro" loading="lazy" width="920" height="920"></div>
+        <div class="cara detras"><h3>El Precio del Oro</h3><p class="anio">2026</p><p class="tipo">Opening de serie</p><p class="tecnica">Rotoscopia en Procreate, 3D en Blender, mixed-media y After Effects</p></div>
+      </div></a></li>
+      <li class="tarjeta"><a href="escape.html"><div class="giro">
+        <div class="cara delante"><img src="assets/portada/portadas/02_escape.webp" alt="ESCAPE" loading="lazy" width="920" height="920"></div>
+        <div class="cara detras"><h3>ESCAPE</h3><p class="anio">2024</p><p class="tipo">Branding</p><p class="tecnica">Obra final del grado medio de Asistencia al Producto Gráfico Impreso</p></div>
+      </div></a></li>
+      <li class="tarjeta"><a href="lapso-lamp.html"><div class="giro">
+        <div class="cara delante"><img src="assets/portada/portadas/03_lapso_lamp.webp" alt="LAPSO LAMP" loading="lazy" width="920" height="920"></div>
+        <div class="cara detras"><h3>LAPSO LAMP</h3><p class="anio">2025</p><p class="tipo">Animación 3D de producto + motion graphics</p><p class="tecnica">Blender y After Effects</p></div>
+      </div></a></li>
+      <li class="tarjeta"><a href="el-proceso-creativo.html"><div class="giro">
+        <div class="cara delante"><img src="assets/portada/portadas/04_el_proceso_creativo.webp" alt="El proceso creativo de mi vida" loading="lazy" width="920" height="920"></div>
+        <div class="cara detras"><h3>El Proceso Creativo de mi Vida</h3><p class="anio">2026</p><p class="tipo">Cortometraje</p><p class="tecnica">Proyecto final de Gráfica Audiovisual</p></div>
+      </div></a></li>
+      <li class="tarjeta"><a href="todavia.html"><div class="giro">
+        <div class="cara delante"><img src="assets/portada/portadas/05_todavia.webp" alt="Todavía (L.C)" loading="lazy" width="920" height="920"></div>
+        <div class="cara detras"><h3>Todavía (L.C)</h3><p class="anio">2026</p><p class="tipo">Videoclip</p><p class="tecnica">Grabación y edición y etalonaje de color con DaVinci Resolve</p></div>
+      </div></a></li>
+      <li class="tarjeta"><a href="dj-david-funkdacion.html"><div class="giro">
+        <div class="cara delante"><img src="assets/portada/portadas/06_dj_david_funkdacion.webp" alt="DJ David Funkdación" loading="lazy" width="920" height="920"></div>
+        <div class="cara detras"><h3>DJ David Funkdación</h3><p class="anio">2026</p><p class="tipo">Vídeo promocional (aftermovie)</p><p class="tecnica">Versión horizontal y vertical para redes sociales</p></div>
+      </div></a></li>
+      <li class="tarjeta"><a href="moral-o-moda.html"><div class="giro">
+        <div class="cara delante"><img src="assets/portada/portadas/07_moral_o_moda.webp" alt="¿Moral o moda?" loading="lazy" width="920" height="920"></div>
+        <div class="cara detras"><h3>Moral o moda</h3><p class="anio">2026</p><p class="tipo">Fotografía editorial creativa</p><p class="tecnica">Dirección creativa, dirección de fotografía y edición fotográfica en Lightroom y Photoshop</p></div>
+      </div></a></li>
+      <li class="tarjeta"><a href="reglacer.html"><div class="giro">
+        <div class="cara delante"><img src="assets/portada/portadas/08_reglacer.webp" alt="Reglacer" loading="lazy" width="920" height="920"></div>
+        <div class="cara detras"><h3>Reglacer</h3><p class="anio">2025</p><p class="tipo">Fotografía artística (fotolibro)</p><p class="tecnica">Autorretrato, fotografía en estudio, edición y maquetación.</p></div>
+      </div></a></li>
+      <li class="tarjeta"><a href="musa.html"><div class="giro">
+        <div class="cara delante"><img src="assets/portada/portadas/09_musa.webp" alt="MUSA" loading="lazy" width="920" height="920"></div>
+        <div class="cara detras"><h3>MUSA</h3><p class="anio">2025</p><p class="tipo">Fotografía editorial creativa</p><p class="tecnica">Maquillaje, fotografía en estudio, retoque y edición en Lightroom y Photoshop.</p></div>
+      </div></a></li>
+    </ul>
+  </section>
+
+  <!-- Hilo recto que separa (se mueve un poco) -->
+  <canvas class="hilo-vivo hilo-separador" data-src="assets/portada/hilo-recto.png" data-amp="4" data-velocidad="0.35" data-modo="ondas" aria-hidden="true"></canvas>
+
+  <!-- SOBRE MÍ -->
+  <section class="seccion sobre-mi" id="sobre-mi">
+    <h2 class="grande">Sobre mí</h2>
+    <div class="rejilla">
+      <div>
+        <p>Soy Marta Ropero, <strong>diseñadora gráfica audiovisual y filmmaker</strong> de Ciudad Real. Creo la identidad de una marca y la llevo al movimiento, con coherencia y fluidez entre lo impreso, lo digital y lo audiovisual.</p>
+        <p>Soy <strong>Técnica Superior en Gráfica Audiovisual</strong> (Escuela de Arte de Talavera de la Reina, 2024-2026) y <strong>Técnica en Asistencia al Producto Gráfico Impreso</strong> (Escuela de Arte y Superior de Diseño de Ciudad Real, 2022-2024).</p>
+        <p>Hice prácticas de grafismo en <strong>Castilla-La Mancha Televisión</strong>, donde después me contrataron unas semanas para cubrir vacaciones. Anteriormente hice prácticas de diseño gráfico en el estudio <strong>Tres Tipos Gráficos</strong>, apoyando en diseño web y editorial y en maquetación. Mi proyecto final de Gráfica Audiovisual, el cortometraje «El Proceso Creativo de mi Vida», un ensayo fílmico autobiográfico con imagen real, animación 2D mixed-media y rotoscopia, recibió en 2026 el <strong>premio al mejor cortometraje en los Premios Vértigo</strong> de Talavera de la Reina, entregado por el <strong>director Paco Plaza</strong>.</p>
+        <p>Trabajo en <strong>branding</strong> y <strong>maquetación editorial</strong> (InDesign, Illustrator), grafismo, <strong>motion graphics</strong> y <strong>animación 2D y 3D</strong> (After Effects, Blender), <strong>edición de vídeo</strong> (DaVinci Resolve, Premiere Pro) y <strong>fotografía</strong> (Lightroom Classic, Photoshop).</p>
+        <p>Soy <strong>organizada y metódica</strong>: planifico cada proyecto del boceto a la entrega, cuido los detalles y mantengo archivos y versiones en orden. Si estás buscando a alguien comprometido y fiable, escríbeme.</p>
+      </div>
+      <div class="foto"><img src="assets/portada/sobre-mi.webp" alt="Retrato en blanco y negro de Marta Ropero" loading="lazy" width="687" height="918"></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO (con el ovillo que se mueve suavemente) -->
+  <section class="seccion contacto" id="contacto-portada">
+    <canvas class="hilo-vivo ovillo" data-src="assets/portada/hilo-ovillo.png" data-amp="6" data-velocidad="0.28" data-modo="curvas" aria-hidden="true"></canvas>
+    <div class="datos">
+      <h2 class="grande">Contacto</h2>
+      <a class="boton-contacto" href="mailto:martaroperoortiz@gmail.com"><img src="assets/oro/img/pictograma_email.svg" alt="" width="90" height="90">martaroperoortiz@gmail.com</a><br>
+      <a class="boton-contacto" href="https://www.instagram.com/estaesmarta/" target="_blank" rel="noopener"><img src="assets/oro/img/pictograma_instagram.svg" alt="" width="90" height="90">@estaesmarta</a>
+    </div>
+  </section>
+</main>
+
+<!-- Pie de página común (logo escrito con hilo + email e Instagram): lo rellena assets/pie.js -->
+<footer class="pie" id="contacto"></footer>
+
+<script src="assets/glyphs.js"></script>
+<script src="assets/logo-glyphs.js"></script>
+<script src="assets/thread.js"></script>
+<script src="assets/pie.js"></script>
+<script src="assets/hilo-vivo.js"></script>
+<script>
+const { Thread, S, timeline, clamp, scrollVelocity } = HILO;
+
+/* Tarjetas de proyectos en pantallas táctiles (sin ratón): el primer toque da la vuelta a la tarjeta,
+   el segundo entra en el proyecto (si tiene página). */
+if (matchMedia('(hover: none)').matches) {
+  document.querySelectorAll('.tarjeta').forEach((t) => {
+    t.addEventListener('click', (e) => {
+      if (!t.classList.contains('girada')) {
+        e.preventDefault();
+        document.querySelectorAll('.tarjeta.girada').forEach((o) => o.classList.remove('girada'));
+        t.classList.add('girada');
+      } else if (!t.querySelector('a')) {
+        t.classList.remove('girada');
+      }
+    });
+  });
+}
+
+const thread = new Thread({ count: 2600 });
+const vel = scrollVelocity();
+const bar = document.getElementById('bar'), cue = document.getElementById('cue');
+let v = 0;
+
+// La línea de la barra: tiembla más cuanto más rápido se hace scroll.
+let barY = 80;
+const medirBarra = () => { barY = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--barra')) || 80; };   // el hilo va en el borde inferior de la barra
+medirBarra(); addEventListener('resize', medirBarra);
+const barLine = (c) => S.line({ x1: -30, y1: barY, x2: c.W + 30, y2: barY, amp: 1.5 + Math.min(3, Math.abs(v) * 0.08), seed: 2, speed: 0.3, freq: 0.7 })(c);
+
+const L = {};
+function layout() {
+  const W = innerWidth, H = innerHeight;
+  const tg = { x: W / 2, y: H / 2, r: Math.min(W, H) * 0.23, seed: 3 };
+  L.H = H;
+  L.frames = [
+    { at: 0, shape: S.hero() },
+    { at: H * 0.08, shape: S.hero() },
+    { at: H * 0.38, shape: S.tangle(tg), stagger: 0.3 },
+    { at: H * 0.48, shape: S.tangle(tg) },
+    // el ovillo se tensa en un hilo recto corto en el centro…
+    { at: H * 0.64, shape: S.line({ x1: W / 2 - tg.r * 1.1, y1: H * 0.42, x2: W / 2 + tg.r * 1.1, y2: H * 0.42, amp: 1, seed: 2, speed: 0.3, freq: 0.7 }), stagger: 0 },
+    // …y se estira hasta los bordes mientras sube a ser la línea de la barra (todo a la vez, sin "cascada")
+    { at: H * 0.85, shape: barLine, stagger: 0, fromCenter: true },
+  ];
+}
+layout();
+addEventListener('resize', layout);
+addEventListener('load', layout);
+
+// Sección activa en la barra
+const links = [...document.querySelectorAll('#nav a')];
+const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
+
+thread.write(2.8, 0.3);
+thread.run(() => {
+  v = vel();
+  const y = scrollY, H = L.H;
+  bar.classList.toggle('on', y > H * 0.7);
+  cue.style.opacity = y > 40 ? 0 : 1;
+  let act = -1;
+  targets.forEach((t, i) => { if (t.getBoundingClientRect().top < H * 0.5) act = i; });
+  links.forEach((a, i) => a.setAttribute('aria-current', i === act ? 'true' : 'false'));
+
+  // En la barra el hilo va más tenso: más amortiguado, sin rebotes.
+  thread.damp = y > H * 0.5 ? 0.6 : 0.74;
+  const tl = timeline(L.frames, y);
+  thread.target(tl.a, tl.b, tl.t, tl.frame);
+});
+</script>
+</body>
+</html>

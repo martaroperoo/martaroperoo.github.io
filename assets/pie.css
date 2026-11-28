@@ -1,0 +1,39 @@
+/* ===== Pie de página común a toda la web (diseño de ESCAPE_PC_01) =====
+   Bloque rojo con el logo «Marta Ropero» que se escribe con hilo blanco (assets/pie.js)
+   y debajo el email e Instagram. */
+.pie {
+  /* medida del diseño DJ_PC_01 (noviembre 2026): 488 px de alto en 1920, logo de ~900 px de ancho */
+  background: #BB080B; color: #fff; margin-top: 240px;
+  min-height: 488px; padding: 64px var(--gutter, 24px) 84px;
+  display: flex; flex-direction: column; align-items: center;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+/* Variante en gris muy oscuro: <footer class="pie pie-oscuro" id="contacto"> */
+.pie.pie-oscuro { background: #191919; }
+/* Hueco donde el hilo escribe el logo (en una línea; en móvil en dos) */
+.pie-logo { width: min(47vw, 900px); aspect-ratio: 4.13 / 1; margin: 0; }
+.pie ul { list-style: none; padding: 0; margin: 48px 0 0; display: flex; justify-content: center; gap: 133px; }
+.pie a { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; font-weight: 500; font-size: 28px; }
+.pie a img { width: 52px; height: 52px; }
+.pie a:hover span { text-decoration: underline; text-underline-offset: 6px; }
+
+@media (max-width: 1500px) {
+  .pie { min-height: 0; margin-top: 200px; padding: 52px var(--gutter, 24px) 68px; }
+  .pie ul { gap: 100px; margin-top: 38px; }
+  .pie a { font-size: 22px; }
+  .pie a img { width: 42px; height: 42px; }
+}
+@media (max-width: 1099px) {
+  .pie { margin-top: 160px; padding: 44px var(--gutter, 24px) 60px; }
+  .pie-logo { width: 62vw; }
+  .pie ul { flex-direction: column; align-items: center; gap: 20px; margin-top: 34px; }
+  .pie a { font-size: 20px; }
+  .pie a img { width: 38px; height: 38px; }
+}
+@media (max-width: 699px) {
+  .pie { margin-top: 120px; padding: 36px 16px 48px; }
+  .pie-logo { width: 66vw; aspect-ratio: 1.53 / 1; }  /* logo en dos líneas */
+  .pie ul { gap: 16px; margin-top: 26px; }
+  .pie a { font-size: 16px; gap: 10px; }
+  .pie a img { width: 30px; height: 30px; }
+}

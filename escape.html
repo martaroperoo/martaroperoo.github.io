@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESCAPE · Marta Ropero</title>
+<link rel="icon" type="image/svg+xml" href="assets/oro/img/logo-mr.svg">
+<meta name="description" content="Identidad corporativa de ESCAPE, academia de danza aérea en Ciudad Real: manual de marca, bocetos, fotografía y aplicaciones.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pie.css">
+<style>
+  /* ====== Colores y medidas del diseño de Figma (ESCAPE_PC_01) ====== */
+  :root {
+    --rojo: #BB080B;
+    --negro: #191919;
+    --blanco: #ffffff;
+    --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --contenido: min(1440px, 100vw - 2 * var(--gutter)); /* 1440 px de contenido en pantalla grande */
+    --barra: 80px;
+  /* alto útil de pantalla (bajo la barra, con respiro para el título): ninguna foto o vídeo es más alto que esto */
+  --alto-util: max(380px, calc(100svh - var(--barra) - 130px));
+  }
+  @view-transition { navigation: auto; }
+
+  body { background: var(--blanco); color: var(--negro); font-family: var(--font); padding-top: var(--barra); }
+  body::before { opacity: 0.25; }
+  .wrap { width: var(--contenido); margin: 0 auto; }
+  .etiqueta { font-weight: 700; font-size: 24px; color: var(--rojo); margin: 0; }
+  .ancho-total { width: 100vw; margin-left: calc(50% - 50vw); }   /* sale del contenido hasta los bordes */
+
+  /* ====== Barra superior (igual que en El precio del oro) ====== */
+  .bar { position: fixed; inset: 0 0 auto 0; height: var(--barra); z-index: 18; background: var(--blanco); }
+  .bar::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 5px; background: #fff; }   /* franja blanca bajo el hilo */
+  .bar .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .marca { display: flex; align-items: center; gap: 24px; text-decoration: none; }
+  .marca img { width: 55px; height: 55px; }
+  .marca span { font-weight: 600; font-size: 24px; color: var(--rojo); }
+  .bar nav { display: flex; gap: 40px; }
+  .bar nav a { text-decoration: none; font-weight: 500; font-size: 16px; color: #000; padding: 12px 0; }
+  .bar nav a:hover { color: var(--rojo); }
+
+  /* ====== 1. Foto en rojo + logo de ESCAPE (fundido de 2 s) ====== */
+  /* como mucho, lo que queda de pantalla bajo la barra: al bajar ya asoma lo siguiente */
+  .portada { position: relative; margin-top: 10px; height: min(calc(100vw * 1078 / 1920), calc(100svh - var(--barra) - 10px)); min-height: 240px; overflow: hidden; background: #7f0017; }
+  /* se ve un poco más de la parte de abajo de la foto, sin cortar el pie de arriba */
+  .portada > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .portada .logo-escape {
+    position: absolute; left: 50%; top: 50%; width: calc(784 / 1920 * 100%); height: auto; translate: -50% -50%;
+    opacity: 0; transition: opacity 2s ease;
+  }
+  .portada.visible .logo-escape { opacity: 1; }
+
+  /* ====== 2. Texto + ilustración del aro ====== */
+  .intro { position: relative; display: grid; grid-template-columns: minmax(0, 599fr) minmax(0, 841fr); min-height: calc(var(--contenido) * 997 / 1440); }
+  .intro .textos { padding-top: 217px; }
+  .intro h1 { font-size: 56px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 22px; }
+  .intro .meta { font-size: 20px; line-height: 1.25; margin: 0 0 30px; }
+  .intro p { font-size: 20px; line-height: 1.25; margin: 0; }
+  .intro strong { font-weight: 600; }
+  .intro h2 { font-size: 32px; font-weight: 700; margin: 68px 0 22px; }
+  /* El aro cuelga del borde de la foto: baja desde arriba y luego se balancea */
+  .aro {
+    position: absolute; top: 0; left: calc(807 / 1440 * 100%); width: calc(476 / 1440 * 100%);
+    transform-origin: 50% 0; translate: 0 -105%; opacity: 0;
+  }
+  .aro img { width: 100%; height: auto; display: block; }
+  .aro.visible { animation: bajar 1.6s cubic-bezier(.3, 1.35, .5, 1) forwards, balanceo 4.2s ease-in-out 1.6s infinite alternate; }
+  @keyframes bajar { from { translate: 0 -105%; opacity: 1; } to { translate: 0 0; opacity: 1; } }
+  @keyframes balanceo { from { rotate: -2.2deg; opacity: 1; translate: 0 0; } to { rotate: 2.2deg; opacity: 1; translate: 0 0; } }
+  /* como mucho, el espacio que queda hasta el borde de la pantalla (en portátil no se sale por la derecha) */
+  .intro .etiqueta-aro { position: absolute; left: calc(1317 / 1440 * 100%); top: calc(525 / 997 * 100%);
+    width: min(205px, calc((100vw - var(--contenido)) / 2 + var(--contenido) * 123 / 1440 - 16px)); }
+
+  /* ====== 3. Manual de identidad: libro que se puede hojear ====== */
+  .manual { margin-top: 64px; }
+  .manual .etiqueta { margin-bottom: 24px; }
+  .libro-zona { width: min(1560px, 100vw - 2 * var(--gutter)); margin-left: 50%; translate: -50% 0; }
+  .libro { margin: 0 auto; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .18)) drop-shadow(0 2px 3px rgba(0, 0, 0, .12)); }
+  .libro .pagina { background: #fff; overflow: hidden; }
+  .libro .pagina img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+  .libro-controles { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 28px; font-size: 16px; }
+  .libro-controles button {
+    width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--negro); background: var(--blanco);
+    font-size: 20px; line-height: 1; cursor: pointer; color: var(--negro);
+  }
+  .libro-controles button:hover { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+  .libro-controles .contador { min-width: 13ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .libro-ayuda { text-align: center; color: #6d6660; font-size: 14px; margin: 10px 0 0; }
+
+  /* ====== 4. Bocetos: aparecen todos a la vez como si se dibujaran ====== */
+  .bocetos { margin-top: 160px; }
+  .bocetos svg { display: block; width: calc(1473 / 1440 * 100%); margin: 26px 0 0 calc(-28 / 1440 * 100%); height: auto; overflow: visible; }
+
+  /* ====== 5. Fotografías: cinta de dos filas ====== */
+  .fotos { margin-top: 130px; }
+  .cinta2 { margin-top: 70px; display: grid; gap: var(--fila-gap, 36px); }
+  .cinta2 .fila { position: relative; height: var(--fila-h, 506px); overflow: hidden; }
+  .cinta2 img { position: absolute; top: 0; height: 100%; object-fit: cover; display: block; will-change: transform; }
+
+  /* ====== 6. Aplicaciones: aparecen con fundido al hacer scroll ====== */
+  .aplicaciones { margin-top: 140px; }
+  .mockups { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 827fr) minmax(0, 580fr); column-gap: calc(33 / 1440 * 100%); align-items: start; }
+  .mockups .col { display: flex; flex-direction: column; gap: 32px; }
+  .mockups .par { display: grid; grid-template-columns: 1fr 1fr; gap: calc(22 / 827 * 100%); }
+  /* las más altas se recortan un poco (arriba y abajo) para verse enteras en la pantalla */
+  .mockups img { width: 100%; height: auto; max-height: var(--alto-util); object-fit: cover; display: block; opacity: 0; will-change: opacity, transform; }
+
+  .pie { margin-top: 400px; }
+
+  /* =====================================================================
+     PORTÁTIL (hasta 1500 px)
+     ===================================================================== */
+  @media (max-width: 1500px) {
+    :root { --barra: 72px; }
+    .marca img { width: 48px; height: 48px; }
+    .marca span { font-size: 22px; }
+    .intro h1 { font-size: 52px; }
+    .intro .textos { padding-top: 160px; }
+    .pie { margin-top: 300px; }
+  }
+
+  /* =====================================================================
+     TABLET (hasta 1099 px)
+     ===================================================================== */
+  @media (max-width: 1099px) {
+    :root { --barra: 64px; }
+    .marca { gap: 16px; }
+    .marca img { width: 44px; height: 44px; }
+    .marca span { font-size: 20px; }
+    .bar nav { gap: 32px; }
+
+    .intro { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 32px; min-height: 0; }
+    .intro .textos { padding-top: 64px; }
+    .intro h1 { font-size: 48px; }
+    .intro .meta, .intro p { font-size: 19px; }
+    .intro h2 { font-size: 30px; margin-top: 48px; }
+    .aro { position: relative; grid-column: 2; grid-row: 1; left: auto; width: 92%; justify-self: center; }
+    .intro .etiqueta-aro { position: static; grid-column: 2; width: auto; text-align: center; margin-top: 12px; }
+
+    .manual { margin-top: 96px; }
+    .bocetos { margin-top: 110px; }
+    .bocetos svg { width: 100%; margin-left: 0; }
+    .fotos { margin-top: 110px; }
+    .cinta2 { margin-top: 40px; }
+    .aplicaciones { margin-top: 110px; }
+    .mockups .col { gap: 24px; }
+    .pie { margin-top: 200px; }
+  }
+
+  /* =====================================================================
+     MÓVIL (hasta 699 px)
+     ===================================================================== */
+  @media (max-width: 699px) {
+    :root { --barra: 60px; }
+    .marca span { display: none; }
+    .marca img { width: 40px; height: 40px; }
+    .bar nav { gap: 16px; }
+    .bar nav a { font-size: 14px; }
+    .etiqueta { font-size: 20px; }
+
+    .portada { height: auto; aspect-ratio: 4 / 5; }
+    .portada .logo-escape { width: 78%; }
+    .intro { grid-template-columns: 1fr; }
+    .intro .textos { padding-top: 40px; }
+    .intro h1 { font-size: 40px; }
+    .intro .meta, .intro p { font-size: 17px; line-height: 1.4; }
+    .intro h2 { font-size: 26px; margin-top: 40px; }
+    .aro { grid-column: 1; grid-row: auto; width: 62%; margin-top: 40px; }
+    .intro .etiqueta-aro { grid-column: 1; }
+
+    .manual { margin-top: 72px; }
+    .libro-controles { gap: 16px; }
+    .bocetos { margin-top: 88px; }
+    .fotos { margin-top: 88px; }
+    .aplicaciones { margin-top: 88px; }
+    .mockups { grid-template-columns: 1fr; row-gap: 20px; }
+    .mockups .col { gap: 20px; }
+    .pie { margin-top: 140px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aro, .aro.visible { animation: none; translate: 0 0; opacity: 1; }
+    .mockups img { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="assets/oro/img/logo-mr.svg" alt="" width="55" height="55"><span>Marta Ropero</span></a>
+    <nav aria-label="Principal">
+      <a href="index.html#proyectos">Proyectos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<!-- en el móvil, Proyectos · Sobre mí · Contacto van en un menú de hamburguesa -->
+<script src="assets/menu.js"></script>
+
+<main id="contenido">
+  <!-- 1. Foto en rojo con el logo de ESCAPE -->
+  <section class="portada" id="portada">
+    <img src="assets/escape/img/imagen_01.webp" alt="Bailarina de danza aérea tumbada, fotografía virada a rojo" width="1920" height="1078">
+    <img class="logo-escape" src="assets/escape/img/logotipo_vertical_01.webp" alt="Logotipo de ESCAPE Danza Aérea" width="1920" height="1920">
+  </section>
+
+  <!-- 2. Texto + ilustración del aro -->
+  <section class="wrap intro">
+    <div class="textos">
+      <h1>ESCAPE</h1>
+      <p class="meta">2024 · Branding · Obra final del grado medio de Asistencia al Producto Gráfico Impreso</p>
+      <p>La <strong>identidad corporativa completa</strong> de una academia de danza aérea que nace en Ciudad Real, creada desde cero y recogida en un <strong>manual de identidad corporativa</strong> que maqueté e imprimí, al igual que diversas aplicaciones de marca, desde tarjetas de visita hasta carteles.</p>
+      <h2>Cómo creé la marca</h2>
+      <p>Primero definí la estrategia: qué es ESCAPE, sus valores, su tono de voz y a quién se dirige. A partir de ahí nació el nombre, que viene del propio movimiento de lanzarse en el aire, y el símbolo. Lo acompañé con una paleta de rojo, negro y blanco, tipografía Montserrat, ilustraciones de los aparatos y las poses, un patrón dibujado a mano, pictogramas propios y una sesión de fotos de estudio. Apliqué la marca a distintos soportes: papelería, campaña gráfica (revista, tríptico, cartel, mupis, autobús y valla), merchandising y redes sociales.</p>
+    </div>
+    <div class="aro" id="aro"><img src="assets/escape/img/ilustracion_01.webp" alt="Ilustración corporativa: acróbata colgada boca abajo de un aro rojo" width="1357" height="1920"></div>
+    <p class="etiqueta etiqueta-aro">Ilustración corporativa</p>
+  </section>
+
+  <!-- 3. Manual de identidad corporativa: libro interactivo -->
+  <section class="wrap manual">
+    <h2 class="etiqueta">Manual de identidad corporativa</h2>
+    <div class="libro-zona">
+      <div class="libro" id="libro"></div>
+      <div class="libro-controles">
+        <button type="button" id="libro-ant" aria-label="Página anterior">‹</button>
+        <span class="contador" id="libro-contador" aria-live="polite">Portada</span>
+        <button type="button" id="libro-sig" aria-label="Página siguiente">›</button>
+      </div>
+      <p class="libro-ayuda">Arrastra la esquina de una página o usa las flechas para hojear el manual.</p>
+    </div>
+  </section>
+
+  <!-- 4. Bocetos (se dibujan todos a la vez) -->
+  <section class="wrap bocetos" id="bocetos">
+    <h2 class="etiqueta">Bocetos</h2>
+    <svg id="bocetos-svg" viewBox="0 0 1473 1937" role="img" aria-label="Bocetos a lápiz de aplicaciones de la marca, del logotipo y de las ilustraciones">
+      <defs>
+        <filter id="trazo-irregular" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
+          <feDisplacementMap in="SourceGraphic" scale="46"/>
+        </filter>
+        <mask id="bocetos-mascara" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1593" height="2057">
+          <path id="bocetos-trazo" fill="none" stroke="#fff" stroke-width="210" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" filter="url(#trazo-irregular)"/>
+        </mask>
+        <clipPath id="bocetos-marco"><rect width="1473" height="1937"/></clipPath>
+      </defs>
+      <g mask="url(#bocetos-mascara)" clip-path="url(#bocetos-marco)">
+        <!-- x, y, ancho, alto: composición de Figma. Cada boceto ya está girado y recortado en assets/escape/img/bocetos/ -->
+        <image href="assets/escape/img/bocetos/boceto_aplicaciones_11.webp" x="28"  y="0"    width="881" height="470"/>
+        <image href="assets/escape/img/bocetos/boceto_aplicaciones_14.webp" x="28"  y="462"  width="859" height="498"/>
+        <image href="assets/escape/img/bocetos/boceto_aplicaciones_07.webp" x="909" y="61"   width="561" height="767"/>
+        <image href="assets/escape/img/bocetos/boceto_aplicaciones_36.webp" x="872" y="829"  width="601" height="559"/>
+        <image href="assets/escape/img/bocetos/boceto_aplicaciones_35.webp" x="0"   y="960"  width="535" height="499"/>
+        <image href="assets/escape/img/bocetos/boceto_aplicaciones_29.webp" x="529" y="960"  width="326" height="468"/>
+        <image href="assets/escape/img/bocetos/bocetos_logo_01.webp"        x="28"  y="1475" width="420" height="349"/>
+        <image href="assets/escape/img/bocetos/boceto_aplicaciones_17.webp" x="446" y="1412" width="396" height="525"/>
+        <image href="assets/escape/img/bocetos/boceto_aplicaciones_23.webp" x="840" y="1412" width="633" height="443"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 5. Fotografías: cinta de dos filas (lo que sale por la derecha de una fila entra por la izquierda de la otra) -->
+  <section class="fotos" id="fotos">
+    <div class="wrap"><h2 class="etiqueta">Fotografías</h2></div>
+    <div class="cinta2 ancho-total" id="cinta2" aria-label="Fotografías de estudio de la sesión de ESCAPE">
+      <div class="fila"></div>
+      <div class="fila"></div>
+    </div>
+  </section>
+
+  <!-- 6. Aplicaciones corporativas -->
+  <section class="wrap aplicaciones">
+    <h2 class="etiqueta">Aplicaciones corporativas</h2>
+    <div class="mockups" id="mockups">
+      <div class="col">
+        <div class="par">
+          <img src="assets/escape/img/mockup_01.webp" alt="Tarjetas de visita de ESCAPE en rojo" loading="lazy" style="aspect-ratio:403/302">
+          <img src="assets/escape/img/mockup_02.webp" alt="Tarjetas de visita de ESCAPE con el patrón" loading="lazy" style="aspect-ratio:402/301">
+        </div>
+        <img src="assets/escape/img/mockup_10.webp" alt="Cartel «Alza el vuelo» en una pared" loading="lazy" style="aspect-ratio:827/1095">
+        <img src="assets/escape/img/mockup_08.webp" alt="Tríptico de ESCAPE abierto" loading="lazy" style="aspect-ratio:827/584">
+        <div class="par">
+          <img src="assets/escape/img/mockup_19.webp" alt="Botella de agua roja con el logotipo" loading="lazy" style="aspect-ratio:397/700">
+          <img src="assets/escape/img/mockup_20.webp" alt="Botella de agua blanca con el patrón" loading="lazy" style="aspect-ratio:397/700">
+        </div>
+      </div>
+      <div class="col">
+        <img src="assets/escape/img/mockup_05.webp" alt="Sobres y papelería con el patrón de ESCAPE" loading="lazy" style="aspect-ratio:580/781">
+        <img src="assets/escape/img/mockup_12.webp" alt="Mupi con el cartel «Alza el vuelo»" loading="lazy" style="aspect-ratio:580/860">
+        <img src="assets/escape/img/mockup_06.webp" alt="Papelería corporativa de ESCAPE" loading="lazy" style="aspect-ratio:580/582">
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Pie de página común (logo escrito con hilo + email e Instagram): lo rellena assets/pie.js -->
+<footer class="pie" id="contacto"></footer>
+
+<script src="assets/thread.js"></script>
+<script src="assets/logo-glyphs.js"></script>
+<script src="assets/pie.js"></script>
+<script src="assets/vendor/page-flip.browser.js"></script>
+<script src="assets/paso-pagina.js"></script>
+<script>
+const { Thread, S, clamp, scrollVelocity } = HILO;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Hilo rojo vivo bajo la barra ---------- */
+const thread = new Thread({ count: 900, color: '#BB080B', repel: 50, damp: 0.6 });
+const vel = scrollVelocity();
+let v = 0, barY = 84;
+const medirBarra = () => { barY = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--barra')); };   // el hilo va centrado en el borde inferior de la barra
+medirBarra();
+addEventListener('resize', medirBarra);
+const barLine = (c) => S.line({ x1: -30, y1: barY, x2: c.W + 30, y2: barY, amp: 1.5 + Math.min(10, Math.abs(v) * 0.35), seed: 2, speed: 0.3, freq: 0.7 })(c);
+thread.write(1.6, 0.1);
+
+/* ---------- Aparece al entrar en pantalla: logo de ESCAPE (2 s), aro y bocetos ---------- */
+const alVer = (el, fn, umbral = 0.3) => new IntersectionObserver((en, io) => {
+  if (en[0].isIntersecting) { fn(el); io.disconnect(); }
+}, { threshold: umbral }).observe(el);
+alVer(document.getElementById('portada'), (el) => el.classList.add('visible'), 0.4);
+alVer(document.getElementById('aro'), (el) => el.classList.add('visible'), 0.01);
+
+/* ---------- Bocetos: un único trazo de lápiz que los va descubriendo a todos ---------- */
+(function () {
+  const trazo = document.getElementById('bocetos-trazo');
+  // Garabato en zigzag que cubre todo el bloque, como cuando se sombrea con lápiz
+  const W = 1473, H = 1937, paso = 150;
+  let d = '', y = -20, dir = 1;
+  while (y < H + 120) {
+    const x0 = dir > 0 ? -60 : W + 60, x1 = dir > 0 ? W + 60 : -60;
+    d += (d ? ` L${x0} ${y}` : `M${x0} ${y}`) + ` C${(x0 * 2 + x1) / 3} ${y - 40} ${(x0 + x1 * 2) / 3} ${y + 40} ${x1} ${y + 18}`;
+    y += paso; dir *= -1;
+  }
+  trazo.setAttribute('d', d);
+  if (reduced) { trazo.setAttribute('stroke-dashoffset', 0); return; }
+  alVer(document.getElementById('bocetos'), () => {
+    const t0 = performance.now(), dur = 4200;
+    const anim = (now) => {
+      const t = clamp((now - t0) / dur);
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      trazo.setAttribute('stroke-dashoffset', (1 - e).toFixed(4));
+      if (t < 1) requestAnimationFrame(anim);
+    };
+    requestAnimationFrame(anim);
+  }, 0.2);
+})();
+
+/* ---------- Manual: libro interactivo (StPageFlip) ---------- */
+(function () {
+  const M = 'assets/escape/manual/';
+  const paginas = ['cubierta_portada', 'cubierta_interior_portada',
+    ...Array.from({ length: 86 }, (_, i) => `pagina_${String(i + 1).padStart(3, '0')}`),
+    'cubierta_interior_contraportada', 'cubierta_contraportada'];
+  const libro = document.getElementById('libro');
+  libro.innerHTML = paginas.map((p, i) => {
+    const dura = i < 2 || i > paginas.length - 3 ? ' data-density="hard"' : '';
+    return `<div class="pagina"${dura}><img data-src="${M}${p}.webp" alt="${i === 0 ? 'Portada del manual de identidad corporativa de ESCAPE' : 'Página del manual de identidad corporativa'}"></div>`;
+  }).join('');
+  const imgs = [...libro.querySelectorAll('img')];
+  const cargar = (desde, hasta) => imgs.slice(Math.max(0, desde), hasta).forEach((im) => { if (!im.src) im.src = im.dataset.src; });
+  cargar(0, 6);
+
+  const flip = new St.PageFlip(libro, {
+    width: 1101, height: 590,          // proporción de una página del manual (28 × 15 cm)
+    // si no caben dos páginas de al menos 260 px (móvil), enseña una sola página cada vez
+    size: 'stretch', minWidth: 260, maxWidth: 1101, minHeight: 139, maxHeight: 590,
+    showCover: true, usePortrait: true, maxShadowOpacity: 0.35, mobileScrollSupport: false, flippingTime: 900,
+  });
+  flip.loadFromHTML(libro.querySelectorAll('.pagina'));
+
+  const contador = document.getElementById('libro-contador');
+  const total = paginas.length;
+  const actualizar = (i) => {
+    cargar(i - 2, i + 8);  // carga las páginas cercanas a la que se ve
+    // índice 0 = portada, 1 = interior de portada, 2…87 = páginas 1…86 del manual
+    const n = total - 4;
+    const unaPagina = flip.getOrientation && flip.getOrientation() === 'portrait';
+    contador.textContent = i === 0 ? 'Portada' : i >= total - 2 ? 'Contraportada'
+      : unaPagina ? (i === 1 ? 'Interior' : `Página ${i - 1} de ${n}`)
+      : i === 1 ? `Página 1 de ${n}` : `Páginas ${i - 1}–${Math.min(i, n)} de ${n}`;
+  };
+  flip.on('flip', (e) => actualizar(e.data));
+  actualizar(0);
+  // flechas y teclado: paso de página sencillo y fluido (arrastrar la esquina sigue siendo como antes)
+  const paso = pasoPagina(flip, libro, { duracion: 600 });
+  document.getElementById('libro-ant').addEventListener('click', paso.anterior);
+  document.getElementById('libro-sig').addEventListener('click', paso.siguiente);
+  libro.tabIndex = 0;
+  libro.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); paso.siguiente(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); paso.anterior(); }
+  });
+})();
+
+/* ---------- Fotografías: cinta continua de dos filas ---------- */
+const cinta = (function () {
+  const fotos = [ // archivo, proporción del recorte de Figma (ancho / alto)
+    ['imagen_03', 740 / 631], ['imagen_04', 521 / 628], ['imagen_07', 513 / 629], ['imagen_09', 366 / 629],
+    ['imagen_11', 890 / 628], ['imagen_22', 576 / 628], ['imagen_20', 854 / 628],
+  ];
+  const box = document.getElementById('cinta2');
+  const filas = [...box.querySelectorAll('.fila')];
+  const alt = (f) => fotos.find((x) => x[0] === f) ? 'Fotografía de estudio de una bailarina de danza aérea' : '';
+  // cada foto tiene una copia en cada fila: se ve la que cae dentro de su fila
+  const nodos = fotos.map(([f]) => filas.map((fila, k) => {
+    const im = new Image();
+    im.src = `assets/escape/img/fotos/${f}.webp`;   // ya recortadas como en Figma im.alt = k === 0 ? alt(f) : ''; im.decoding = 'async';
+    if (k) im.setAttribute('aria-hidden', 'true');
+    fila.appendChild(im);
+    return im;
+  }));
+  let W = 0, h = 0, gap = 0, L = 0, anchos = [], inicio = [], t = 0, rapidez = 1;
+  function medir() {
+    W = box.clientWidth;
+    gap = W < 700 ? 16 : W < 1100 ? 24 : 36;
+    const sumaProp = fotos.reduce((s, f) => s + f[1], 0);
+    // altura para que las fotos llenen justo las dos filas (2 × ancho de pantalla); mínimo legible en pantallas pequeñas
+    const ideal = (2 * W - fotos.length * gap) / sumaProp;
+    h = Math.max(ideal, W < 700 ? 210 : W < 1100 ? 280 : 0);
+    anchos = fotos.map((f) => f[1] * h);
+    L = Math.max(2 * W, anchos.reduce((s, a) => s + a, 0) + fotos.length * gap);
+    let x = 0; inicio = anchos.map((a) => { const s = x; x += a + gap; return s; });
+    box.style.setProperty('--fila-h', h + 'px');
+    box.style.setProperty('--fila-gap', gap + 'px');
+    nodos.forEach((par, i) => par.forEach((im) => { im.style.width = anchos[i] + 'px'; }));
+  }
+  medir();
+  addEventListener('resize', medir);
+  box.addEventListener('pointerenter', () => { rapidez = 0.35; });
+  box.addEventListener('pointerleave', () => { rapidez = 1; });
+  const mod = (a, n) => ((a % n) + n) % n;
+  return function (dt) {
+    if (!reduced) t += dt * rapidez * Math.max(28, W * 0.028);   // ~54 px/s en pantalla grande
+    nodos.forEach(([a, b], i) => {
+      const s = mod(inicio[i] + t, L), w = anchos[i];
+      // fila 1: tramo [0, W) de la cinta (y lo que entra por la izquierda desde el final)
+      const x1 = s < W ? s : s - L;
+      // fila 2: tramo [W, 2W)
+      const x2 = s - W;
+      a.style.transform = `translate3d(${x1}px,0,0)`; a.style.visibility = x1 > -w && x1 < W ? 'visible' : 'hidden';
+      b.style.transform = `translate3d(${x2}px,0,0)`; b.style.visibility = x2 > -w && x2 < W ? 'visible' : 'hidden';
+    });
+  };
+})();
+
+/* ---------- Aplicaciones: fundido ligado al scroll ---------- */
+const mockups = [...document.querySelectorAll('#mockups img')];
+function aplicaciones() {
+  const H = innerHeight;
+  mockups.forEach((im) => {
+    const r = im.getBoundingClientRect();
+    const p = reduced ? 1 : clamp((H * 0.98 - r.top) / (H * 0.4));
+    im.style.opacity = p.toFixed(3);
+    im.style.transform = `translateY(${(1 - p) * 40}px)`;
+  });
+}
+
+/* ---------- Bucle de animación ---------- */
+let antes = performance.now();
+thread.run(() => {
+  const ahora = performance.now(), dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora;
+  v = vel();
+  thread.target(barLine, null, 0);
+  cinta(dt);
+  aplicaciones();
+});
+</script>
+</body>
+</html>

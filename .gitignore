@@ -1,0 +1,24 @@
+# ---- Archivos que NO se suben a GitHub ----
+
+# Configuración de Claude Code
+.claude/
+
+# Lanzadores de Windows (solo sirven en este ordenador)
+*.bat
+
+# Archivos que crean Windows y macOS por su cuenta
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Archivos temporales
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+
+# Copias locales de los vídeos de YouTube: solo se usan al abrir la web con doble clic (file://).
+# En la web publicada estos vídeos se ven desde YouTube, así que no hace falta subirlos (122 MB).
+assets/proceso/video/el_proceso_creativo_de_mi_vida.mp4
+assets/todavia/video/todavia_videoclip.mp4
